@@ -1,0 +1,6 @@
+# 公開するファイル以外はすべて除外（旧版HTML・PDFなどは載せない）
+*
+!.gitignore
+!penguins_website_index.html
+!ogp.png
+!CHANGELOG.md

@@ -2122,73 +2122,19 @@
               メールでのお問い合わせ
             </h3>
 
-            <form id="inquiry-form" novalidate>
-              <div class="pg-table-wrap">
-                <table class="pg-table">
-                  <tbody>
-                    <tr>
-                      <th>
-                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
-                        <label for="your-name" class="align-middle">お名前</label>
-                      </th>
-                      <td>
-                        <input id="your-name" name="your-name" type="text" maxlength="400" required class="pg-input" placeholder="山田 太郎">
-                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※お名前を入力してください。</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th>
-                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
-                        <label for="your-email" class="align-middle">メールアドレス</label>
-                      </th>
-                      <td>
-                        <input id="your-email" name="your-email" type="email" maxlength="400" required class="pg-input" placeholder="info@penguins-group.jp">
-                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※有効なメールアドレスを入力してください。</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th>
-                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
-                        <label for="your-tel" class="align-middle">電話番号</label>
-                      </th>
-                      <td>
-                        <input id="your-tel" name="your-tel" type="tel" maxlength="400" required class="pg-input" placeholder="090-0000-0000">
-                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※電話番号を入力してください。</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th>
-                        <span class="inline-block rounded-full bg-pg-mid text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">任意</span>
-                        <label for="your-message" class="align-middle">お問い合わせ内容</label>
-                      </th>
-                      <td>
-                        <textarea id="your-message" name="your-message" rows="5" maxlength="2000" class="pg-input" placeholder="事業に関するご相談や、インターン応募・カジュアル面談のご希望などをご記入ください。"></textarea>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="mt-9 text-center">
-                <button type="submit" class="btn-pill-primary w-full sm:w-[340px] py-4 text-base">
-                  上記の内容で送信する
-                </button>
-                <p class="text-[11px] text-pg-mute mt-4 leading-relaxed">
-                  This site is protected by reCAPTCHA and the Google
-                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-pg-navy">Privacy Policy</a> and
-                  <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="underline hover:text-pg-navy">Terms of Service</a> apply.
-                </p>
-              </div>
-            </form>
-
-            <div id="inquiry-thanks" class="hidden bg-pg-ice rounded-[20px] border border-pg-card p-8 sm:p-10 text-center space-y-4">
-              <span class="inline-flex items-center rounded-full bg-pg-navy text-white px-3.5 py-1 text-xs font-bold">送信完了（プロトタイプ確認）</span>
-              <h4 class="text-xl font-bold text-pg-ink">お問い合わせを受け付けました</h4>
-              <p id="inquiry-thanks-detail" class="text-sm text-pg-sub leading-relaxed max-w-lg mx-auto"></p>
-              <div class="pt-2">
-                <button id="inquiry-reset-btn" type="button" class="btn-pill-secondary">フォームへ戻る</button>
-              </div>
+            <!-- Google Form Embed (responsive: full width, fixed height with internal scroll) -->
+            <div class="rounded-[20px] border border-pg-card bg-white overflow-hidden shadow-sm">
+              <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSf-0xfssZ9mfkaEzgMKdl_T-yHkMh16OWc1RhV0SKClKmgomg/viewform?embedded=true"
+                title="お問い合わせフォーム（Googleフォーム）"
+                class="block w-full h-[1300px] sm:h-[1150px] border-0"
+                loading="lazy"
+              >読み込んでいます…</iframe>
             </div>
+            <p class="text-[11px] text-pg-mute text-center mt-4 leading-relaxed">
+              フォームが表示されない場合は
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-0xfssZ9mfkaEzgMKdl_T-yHkMh16OWc1RhV0SKClKmgomg/viewform" target="_blank" rel="noopener noreferrer" class="underline hover:text-pg-navy">こちらから新しいタブで開いてください</a>。
+            </p>
           </div>
         </div>
       </section>
@@ -3473,53 +3419,6 @@
           link.innerHTML = '<span>' + hit.title + '</span><span class="rounded-full bg-pg-ice px-2.5 py-0.5 text-xs text-pg-navy shrink-0 ml-2">移動 →</span>';
           searchResults.appendChild(link);
         });
-      });
-
-      /* ----------------------------------------------------------------------
-         9. CONTACT FORM VALIDATION + TOAST & COMPLETION CARD
-         ---------------------------------------------------------------------- */
-      const inquiryForm = document.getElementById('inquiry-form');
-      const inquiryThanks = document.getElementById('inquiry-thanks');
-      const inquiryThanksDetail = document.getElementById('inquiry-thanks-detail');
-      const pgToast = document.getElementById('pg-toast');
-
-      function showToast() {
-        pgToast.classList.remove('opacity-0', '-translate-y-3');
-        setTimeout(function () {
-          pgToast.classList.add('opacity-0', '-translate-y-3');
-        }, 3800);
-      }
-
-      inquiryForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const nameInput = document.getElementById('your-name');
-        const emailInput = document.getElementById('your-email');
-        const telInput = document.getElementById('your-tel');
-
-        let valid = true;
-        function setFieldState(el, isOk) {
-          const err = el.parentElement.querySelector('.field-error');
-          if (err) err.classList.toggle('hidden', isOk);
-          if (!isOk) valid = false;
-        }
-
-        setFieldState(nameInput, nameInput.value.trim().length > 0);
-        setFieldState(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
-        setFieldState(telInput, telInput.value.trim().length > 0);
-
-        if (!valid) return;
-
-        inquiryThanksDetail.textContent =
-          nameInput.value.trim() + ' 様、お問い合わせありがとうございます。ご入力いただいたメールアドレス（' + emailInput.value.trim() + '）またはお電話番号へ担当者より折り返しご連絡いたします。';
-        inquiryForm.classList.add('hidden');
-        inquiryThanks.classList.remove('hidden');
-        showToast();
-      });
-
-      document.getElementById('inquiry-reset-btn').addEventListener('click', function () {
-        inquiryForm.reset();
-        inquiryThanks.classList.add('hidden');
-        inquiryForm.classList.remove('hidden');
       });
 
       /* ----------------------------------------------------------------------

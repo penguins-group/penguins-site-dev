@@ -1,0 +1,598 @@
+/* 株式会社ペンギンズ 共通の動き（全ページ共通） */
+(function () {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Each page is its own file: <body data-page="..." data-root="...">. */
+  const currentPage = document.body.getAttribute('data-page') || 'home';
+  const siteRoot = document.body.getAttribute('data-root') || '';
+
+  function pageUrl(page, target) {
+    let url = siteRoot + (page === 'home' ? '' : page + '/');
+    if (!url) url = './';
+    return url + (target ? '#' + target : '');
+  }
+
+  /* ----------------------------------------------------------------------
+     1. OPENING SPLASH LOADER (0% -> 100% Waddling Penguin)
+     ---------------------------------------------------------------------- */
+  const loaderEl = document.getElementById('penguin-loader');
+  const loaderPenguinWrap = document.getElementById('loader-penguin-wrap');
+  const loaderBarFill = document.getElementById('loader-bar-fill');
+  const loaderPercent = document.getElementById('loader-percent');
+  const footprintDots = Array.from(document.querySelectorAll('#loader-footprints .footprint-dot'));
+  let loaderRafId = null;
+  let loaderDone = false;
+
+  function finishLoader() {
+    if (loaderDone) return;
+    loaderDone = true;
+    if (loaderRafId) cancelAnimationFrame(loaderRafId);
+
+    loaderBarFill.style.width = '100%';
+    loaderPenguinWrap.style.left = '100%';
+    loaderPercent.textContent = '100%';
+    footprintDots.forEach(function (d) { d.classList.add('is-stepped'); });
+    loaderPenguinWrap.classList.add('is-hop-done');
+
+    setTimeout(function () {
+      loaderEl.classList.add('is-lifting');
+      setTimeout(function () {
+        loaderEl.style.display = 'none';
+        revealPageElements(currentPage, false);
+      }, 560);
+    }, prefersReducedMotion ? 20 : 220);
+  }
+
+  function runOpeningLoader() {
+    loaderDone = false;
+    if (loaderRafId) cancelAnimationFrame(loaderRafId);
+
+    loaderEl.style.display = 'flex';
+    loaderEl.classList.remove('is-lifting');
+    loaderPenguinWrap.classList.remove('is-hop-done');
+    loaderBarFill.style.width = '0%';
+    loaderPenguinWrap.style.left = '0%';
+    loaderPercent.textContent = '0%';
+    footprintDots.forEach(function (d) { d.classList.remove('is-stepped'); });
+
+    if (prefersReducedMotion) {
+      finishLoader();
+      return;
+    }
+
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function step(now) {
+      if (loaderDone) return;
+      const elapsed = now - startTime;
+      const raw = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - raw, 2.2);
+      const pct = Math.round(eased * 100);
+
+      loaderBarFill.style.width = pct + '%';
+      loaderPenguinWrap.style.left = pct + '%';
+      loaderPercent.textContent = pct + '%';
+
+      const activeFootprints = Math.floor(eased * footprintDots.length);
+      for (let i = 0; i < activeFootprints; i++) {
+        footprintDots[i].classList.add('is-stepped');
+      }
+
+      if (raw < 1) {
+        loaderRafId = requestAnimationFrame(step);
+      } else {
+        finishLoader();
+      }
+    }
+
+    loaderRafId = requestAnimationFrame(step);
+  }
+
+  document.getElementById('replay-opening-btn').addEventListener('click', function () {
+    setMenuOpen(false);
+    runOpeningLoader();
+  });
+  document.getElementById('drawer-replay-opening-btn').addEventListener('click', function () {
+    setMenuOpen(false);
+    runOpeningLoader();
+  });
+
+  /* Opening plays only on the first page opened in this browser tab. */
+  let skipOpening = false;
+  try {
+    skipOpening = Boolean(sessionStorage.getItem('pg-opened'));
+    sessionStorage.setItem('pg-opened', '1');
+  } catch (err) { /* storage unavailable: always play */ }
+
+  if (skipOpening) {
+    loaderDone = true;
+    loaderEl.style.display = 'none';
+    document.documentElement.classList.remove('pg-skip-opening');
+  } else {
+    runOpeningLoader();
+    setTimeout(finishLoader, 2100);
+  }
+
+  /* ----------------------------------------------------------------------
+     2. DRAWER & SEARCH MODAL CONTROLS
+     ---------------------------------------------------------------------- */
+  const menuBtn = document.getElementById('open-menu-btn');
+  const closeMenuBtn = document.getElementById('close-menu-btn');
+  const menuDrawer = document.getElementById('menu-drawer');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const menuLabel = document.getElementById('menu-btn-label');
+  const line1 = document.getElementById('burger-line-1');
+  const line2 = document.getElementById('burger-line-2');
+  let isMenuOpen = false;
+
+  function setMenuOpen(state) {
+    isMenuOpen = Boolean(state);
+    menuBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    menuDrawer.setAttribute('aria-hidden', String(!isMenuOpen));
+
+    if (isMenuOpen) {
+      menuDrawer.classList.remove('hidden', 'pointer-events-none');
+      if (menuLabel) menuLabel.textContent = '閉じる';
+      line1.style.transform = 'translateY(5px) rotate(45deg)';
+      line2.style.transform = 'translateY(-5px) rotate(-45deg)';
+    } else {
+      menuDrawer.classList.add('hidden', 'pointer-events-none');
+      if (menuLabel) menuLabel.textContent = 'メニュー';
+      line1.style.transform = '';
+      line2.style.transform = '';
+    }
+  }
+
+  menuBtn.addEventListener('click', function () { setMenuOpen(!isMenuOpen); });
+  closeMenuBtn.addEventListener('click', function () { setMenuOpen(false); });
+  menuOverlay.addEventListener('click', function () { setMenuOpen(false); });
+
+  const searchModal = document.getElementById('search-modal');
+  const searchInput = document.getElementById('site-search-input');
+  const searchResults = document.getElementById('site-search-results');
+
+  function setSearchOpen(state) {
+    if (state) {
+      setMenuOpen(false);
+      searchModal.classList.remove('hidden', 'pointer-events-none');
+      setTimeout(function () { searchInput.focus(); }, 50);
+    } else {
+      searchModal.classList.add('hidden', 'pointer-events-none');
+    }
+  }
+
+  document.getElementById('open-search-btn').addEventListener('click', function () { setSearchOpen(true); });
+  document.getElementById('close-search-btn').addEventListener('click', function () { setSearchOpen(false); });
+  document.getElementById('search-backdrop').addEventListener('click', function () { setSearchOpen(false); });
+
+  /* ----------------------------------------------------------------------
+     3. SCROLL REVEAL OBSERVER
+     ---------------------------------------------------------------------- */
+  let revealObserver = null;
+  if ('IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  }
+
+  function revealPageElements(pageId, forceImmediate) {
+    const container = document.getElementById('page-' + pageId);
+    if (!container) return;
+    const targets = Array.from(container.querySelectorAll('.reveal'));
+
+    targets.forEach(function (el) {
+      if (forceImmediate || prefersReducedMotion || !revealObserver) {
+        el.classList.add('is-visible');
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) {
+        el.classList.add('is-visible');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  revealPageElements(currentPage, false);
+
+  /* ----------------------------------------------------------------------
+     4. PAGE LINKS (each page has its own URL) + OCEAN WAVE BETWEEN PAGES
+     ---------------------------------------------------------------------- */
+  const pageMeta = {
+    home:       { num: '01 / 06', label: 'HOME · ホーム' },
+    company:    { num: '02 / 06', label: 'COMPANY · 会社情報' },
+    mindset:    { num: '03 / 06', label: 'MINDSET · 価値観' },
+    workstyle:  { num: '04 / 06', label: 'WORK STYLE · 働く環境' },
+    business:   { num: '05 / 06', label: 'BUSINESS · 事業内容' },
+    internship: { num: '06 / 06', label: 'INTERNSHIP · インターン募集' }
+  };
+
+  const transitionOverlay = document.getElementById('page-transition-overlay');
+  const transitionLabel = document.getElementById('transition-page-label');
+  const footerPageIndicator = document.getElementById('footer-page-indicator');
+  let isLeaving = false;
+
+  document.querySelectorAll('.footer-nav-link, .header-nav-link').forEach(function (link) {
+    const lp = link.getAttribute('data-nav-page');
+    const lt = link.getAttribute('data-nav-target');
+    link.classList.toggle('is-current-page', lp === currentPage && !lt);
+  });
+  if (footerPageIndicator && pageMeta[currentPage]) {
+    footerPageIndicator.textContent = pageMeta[currentPage].num;
+  }
+
+  function scrollToTargetOrTop(targetId) {
+    if (targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* Arriving from another page of this site: the wave is covering the screen -> pull it away */
+  let arrivingByWave = false;
+  try {
+    arrivingByWave = Boolean(sessionStorage.getItem('pg-wave'));
+    sessionStorage.removeItem('pg-wave');
+  } catch (err) { /* ignore */ }
+
+  if (arrivingByWave && !prefersReducedMotion && transitionOverlay) {
+    if (transitionLabel && pageMeta[currentPage]) {
+      transitionLabel.textContent = pageMeta[currentPage].label;
+    }
+    transitionOverlay.classList.add('is-revealing');
+    document.documentElement.classList.remove('pg-arriving');
+    setTimeout(function () {
+      transitionOverlay.classList.remove('is-revealing');
+    }, 950);
+  } else {
+    document.documentElement.classList.remove('pg-arriving');
+  }
+
+  /* Coming back with the browser's Back button: never leave the wave on screen */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && transitionOverlay) {
+      transitionOverlay.classList.remove('is-covering', 'is-revealing');
+      document.documentElement.classList.remove('pg-arriving');
+      isLeaving = false;
+    }
+  });
+
+  /* Opened with a #section in the address: scroll again once styles are ready */
+  window.addEventListener('load', function () {
+    if (!location.hash) return;
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  });
+
+  /* Single delegated click handler for ALL [data-nav-page] links */
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[data-nav-page]');
+    if (!link) return;
+    // Let the browser handle new-tab / new-window clicks
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const page = link.getAttribute('data-nav-page');
+    const targetId = link.getAttribute('data-nav-target') || '';
+    e.preventDefault();
+    setMenuOpen(false);
+    setSearchOpen(false);
+
+    // Same page -> smooth scroll without the wave
+    if (page === currentPage) {
+      scrollToTargetOrTop(targetId);
+      return;
+    }
+
+    if (isLeaving) return;
+    isLeaving = true;
+    const href = link.href;
+
+    if (prefersReducedMotion || !transitionOverlay) {
+      window.location.href = href;
+      return;
+    }
+
+    if (transitionLabel && pageMeta[page]) {
+      transitionLabel.textContent = pageMeta[page].label;
+    }
+    try { sessionStorage.setItem('pg-wave', '1'); } catch (err) { /* ignore */ }
+    transitionOverlay.classList.remove('is-revealing');
+    void transitionOverlay.offsetWidth;
+    transitionOverlay.classList.add('is-covering');
+
+    setTimeout(function () {
+      window.location.href = href;
+    }, 720);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      setMenuOpen(false);
+      setSearchOpen(false);
+    }
+  });
+
+  /* ----------------------------------------------------------------------
+     5. HEADER SCROLL WADDLE / BELLY-SLIDE + SWIM-TO-TOP
+     ---------------------------------------------------------------------- */
+  const progressFill = document.getElementById('scroll-progress-fill');
+  const headerPenguinAnchor = document.getElementById('header-penguin-anchor');
+  const headerPenguinDir = document.getElementById('header-penguin-dir');
+  const headerPenguinSvg = document.getElementById('header-penguin');
+  const swimTopBtn = document.getElementById('swim-top-btn');
+  const headerBar = document.getElementById('header');
+
+  let lastScrollY = window.scrollY;
+  let scrollStopTimer = null;
+  let scrollTicking = false;
+  /* Belly-slide detection: smoothed scroll speed (px/ms) with hysteresis + minimum hold */
+  let lastScrollTime = performance.now();
+  let scrollSpeed = 0;
+  let slideHoldUntil = 0;
+  const SLIDE_ENTER_SPEED = 1.1;  // px per ms → start belly-slide
+  const SLIDE_EXIT_SPEED = 0.6;   // px per ms → back to waddle
+  const SLIDE_MIN_HOLD = 320;     // ms to keep sliding once started
+
+  function updateHeaderScrollPenguin() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const ratio = Math.min(Math.max(scrollTop / docHeight, 0), 1);
+    const pct = ratio * 100;
+
+    progressFill.style.width = pct + '%';
+
+    const vw = window.innerWidth;
+    const px = Math.min(Math.max(ratio * vw, 18), vw - 26);
+    headerPenguinAnchor.style.left = px + 'px';
+
+    const delta = scrollTop - lastScrollY;
+    lastScrollY = scrollTop;
+
+    const now = performance.now();
+    const dt = Math.max(now - lastScrollTime, 8);
+    lastScrollTime = now;
+    const instantSpeed = Math.abs(delta) / dt;
+    scrollSpeed = scrollSpeed * 0.55 + instantSpeed * 0.45;
+
+    if (Math.abs(delta) > 0.5) {
+      headerPenguinDir.style.transform = delta < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+
+      if (!prefersReducedMotion) {
+        const isSliding = headerPenguinSvg.classList.contains('is-sliding');
+        let slideNow;
+        if (isSliding) {
+          slideNow = now < slideHoldUntil || scrollSpeed > SLIDE_EXIT_SPEED;
+        } else {
+          slideNow = scrollSpeed > SLIDE_ENTER_SPEED || Math.abs(delta) > 28;
+          if (slideNow) slideHoldUntil = now + SLIDE_MIN_HOLD;
+        }
+
+        if (slideNow) {
+          headerPenguinSvg.classList.add('is-sliding');
+          headerPenguinSvg.classList.remove('is-waddling');
+        } else {
+          headerPenguinSvg.classList.add('is-waddling');
+          headerPenguinSvg.classList.remove('is-sliding');
+        }
+      }
+
+      if (scrollStopTimer) clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(function () {
+        headerPenguinSvg.classList.remove('is-waddling', 'is-sliding');
+        scrollSpeed = 0;
+      }, headerPenguinSvg.classList.contains('is-sliding') ? 260 : 160);
+    }
+
+    headerBar.classList.toggle('shadow-xs', scrollTop > 10);
+
+    if (scrollTop > 300) {
+      swimTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+    } else {
+      swimTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+    }
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!scrollTicking) {
+      requestAnimationFrame(updateHeaderScrollPenguin);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateHeaderScrollPenguin, { passive: true });
+  updateHeaderScrollPenguin();
+
+  swimTopBtn.addEventListener('click', function () {
+    swimTopBtn.classList.remove('is-darting');
+    void swimTopBtn.offsetWidth;
+    swimTopBtn.classList.add('is-darting');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () {
+      swimTopBtn.classList.remove('is-darting');
+    }, 550);
+  });
+
+  /* ----------------------------------------------------------------------
+     6. SHORE PARADE PENGUINS CUTE HOP (Fix #2: Jump Only, Zero Speech Bubbles)
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('.shore-penguin-item').forEach(function (btn) {
+    function hopPenguin() {
+      const rig = btn.querySelector('.waddle-rig');
+      if (!rig) return;
+      rig.classList.remove('is-hopping');
+      void rig.offsetWidth;
+      rig.classList.add('is-hopping');
+      setTimeout(function () {
+        rig.classList.remove('is-hopping');
+      }, 520);
+    }
+    btn.addEventListener('click', hopPenguin);
+    btn.addEventListener('mouseenter', hopPenguin);
+  });
+
+  /* ----------------------------------------------------------------------
+     7. HERO CAROUSEL (3 Slides Auto/Manual + Touch Swipe)
+     ---------------------------------------------------------------------- */
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const slideCounter = document.getElementById('hero-slide-counter');
+  const heroStage = document.getElementById('hero-carousel');
+  let currentSlide = 0;
+  let slideTimer = null;
+
+  function setHeroSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle('is-active', i === currentSlide);
+    });
+    dots.forEach(function (dot, i) {
+      if (i === currentSlide) {
+        dot.classList.add('bg-white', 'text-pg-navy');
+        dot.classList.remove('bg-white/20', 'text-white', 'border', 'border-white/25');
+      } else {
+        dot.classList.remove('bg-white', 'text-pg-navy');
+        dot.classList.add('bg-white/20', 'text-white', 'border', 'border-white/25');
+      }
+    });
+    if (slideCounter) {
+      slideCounter.textContent = (currentSlide + 1) + ' / ' + slides.length;
+    }
+  }
+
+  function restartHeroTimer() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(function () {
+      setHeroSlide(currentSlide + 1);
+    }, 5500);
+  }
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      setHeroSlide(parseInt(dot.getAttribute('data-hero-dot'), 10));
+      restartHeroTimer();
+    });
+  });
+
+  let touchStartX = 0;
+  if (heroStage) {
+    heroStage.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroStage.addEventListener('touchend', function (e) {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        setHeroSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+        restartHeroTimer();
+      }
+    }, { passive: true });
+  }
+  restartHeroTimer();
+
+  /* ----------------------------------------------------------------------
+     8. KEYWORD SEARCH MODAL (Results link to each page's URL)
+     ---------------------------------------------------------------------- */
+  const searchIndex = [
+    { title: 'ホーム — 同世代を、本気でぶっちぎれ。', page: 'home', keywords: 'ホーム トップ ぶっちぎれ 関西圏 成長 3年後 変わりたい 始めどき ペンギンズの現在 稼働メンバー 10名 4事業' },
+    { title: '会社情報 — 株式会社ペンギンズ 会社概要', page: 'company', keywords: '会社情報 会社概要 ペンギンズ 10名 関西圏' },
+    { title: '価値観 — 成長は、待っていても始まらない。', page: 'mindset', keywords: '価値観 マインド 本気 実力 基準 環境を変えろ' },
+    { title: '働く環境 — 年齢は関係ない。やるやつが、前に出る。', page: 'workstyle', keywords: '働く環境 未経験 チャンス 空気 仲間' },
+    { title: '事業内容 — 通信インフラ事業', page: 'business', target: 'telecom-infrastructure', keywords: '事業内容 通信 インフラ 光回線 モバイル回線 インターネット プラン' },
+    { title: '事業内容 — 再生可能エネルギー事業', page: 'business', target: 'renewable-energy', keywords: '事業内容 再生可能エネルギー 太陽光発電 蓄電池 電気代 災害 停電' },
+    { title: '事業内容 — エネルギーコンサルティング事業', page: 'business', target: 'energy-consulting', keywords: '事業内容 エネルギー コンサルティング 電力 ガス 見直し コスト' },
+    { title: '事業内容 — 人材事業', page: 'business', target: 'human-resources', keywords: '事業内容 人材 若手 キャリア 企業 実践機会' },
+    { title: 'インターン募集 — まずは、ここから。', page: 'internship', keywords: 'インターン 募集 学生 バイト 休学 土日 応募 募集要項 10名' },
+    { title: 'お問い合わせ — 電話・メールフォーム', page: 'home', target: 'contact', keywords: 'お問い合わせ 連絡 電話 メール 応募 相談 090-1279-1907' }
+  ];
+
+  document.getElementById('site-search-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const q = searchInput.value.trim().toLowerCase();
+    searchResults.innerHTML = '';
+    searchResults.classList.remove('hidden');
+
+    const hits = q
+      ? searchIndex.filter(function (item) {
+          return (item.title + ' ' + item.keywords).toLowerCase().includes(q);
+        })
+      : searchIndex;
+
+    if (hits.length === 0) {
+      searchResults.innerHTML = '<p class="py-4 text-xs text-pg-sub">該当するページが見つかりませんでした。</p>';
+      return;
+    }
+
+    hits.forEach(function (hit) {
+      const link = document.createElement('a');
+      link.href = pageUrl(hit.page, hit.target);
+      link.setAttribute('data-nav-page', hit.page);
+      if (hit.target) link.setAttribute('data-nav-target', hit.target);
+      link.className = 'w-full py-3.5 px-3 rounded-xl hover:bg-pg-ice text-left flex items-center justify-between text-sm font-bold text-pg-ink hover:text-pg-navy transition-colors cursor-pointer';
+      link.innerHTML = '<span>' + hit.title + '</span><span class="rounded-full bg-pg-ice px-2.5 py-0.5 text-xs text-pg-navy shrink-0 ml-2">移動 →</span>';
+      searchResults.appendChild(link);
+    });
+  });
+
+  /* ----------------------------------------------------------------------
+     10. COOKIE CONSENT BANNER
+     ---------------------------------------------------------------------- */
+  const cookieBanner = document.getElementById('cookie-banner');
+  const cookieSettingsPanel = document.getElementById('cookie-settings-panel');
+  const cookieConfigBtn = document.getElementById('cookie-config-btn');
+  const siteFooter = document.getElementById('site-footer');
+
+  function dismissCookieBanner() {
+    try { sessionStorage.setItem('pg-cookie-closed', '1'); } catch (err) { /* ignore */ }
+    cookieBanner.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+    swimTopBtn.classList.remove('bottom-24');
+    swimTopBtn.classList.add('bottom-6');
+    if (siteFooter) {
+      siteFooter.classList.remove('pb-28', 'sm:pb-24');
+      siteFooter.classList.add('pb-12');
+    }
+    setTimeout(function () {
+      cookieBanner.classList.add('hidden');
+    }, 300);
+  }
+
+  /* Closed once on this visit -> stay closed on the other pages too (same as the 1-file site) */
+  let cookieClosed = false;
+  try { cookieClosed = Boolean(sessionStorage.getItem('pg-cookie-closed')); } catch (err) { /* ignore */ }
+  if (cookieClosed) {
+    cookieBanner.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+    swimTopBtn.classList.remove('bottom-24');
+    swimTopBtn.classList.add('bottom-6');
+    if (siteFooter) {
+      siteFooter.classList.remove('pb-28', 'sm:pb-24');
+      siteFooter.classList.add('pb-12');
+    }
+  }
+
+  document.getElementById('cookie-accept-btn').addEventListener('click', dismissCookieBanner);
+  document.getElementById('cookie-close-btn').addEventListener('click', dismissCookieBanner);
+  document.getElementById('cookie-detail-toggle').addEventListener('click', function () {
+    cookieSettingsPanel.classList.toggle('hidden');
+  });
+  cookieConfigBtn.addEventListener('click', function () {
+    if (cookieSettingsPanel.classList.contains('hidden')) {
+      cookieSettingsPanel.classList.remove('hidden');
+      cookieConfigBtn.textContent = '設定を保存';
+    } else {
+      dismissCookieBanner();
+    }
+  });
+})();

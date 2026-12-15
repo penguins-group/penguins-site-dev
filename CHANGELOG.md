@@ -3,8 +3,9 @@
 株式会社ペンギンズ コーポレート・インターン採用サイトの変更記録です。
 新しい変更ほど上に書きます。
 
-- 対象ファイル：`penguins_website_index.html`
-- 公開URL（確認用）：https://penguins-group.github.io/penguins-site-dev/penguins_website_index.html
+- 対象ファイル：ページごとの `index.html`（ホーム・company・mindset・workstyle・business・internship）と共通部品の `assets/`
+- 公開URL（確認用）：https://penguins-group.github.io/penguins-site-dev/
+- 旧URL `penguins_website_index.html` は新しいページへ自動で移動します
 - 現在の正式公開サイト（別の場所）：https://penguins-group.github.io/penguins-site/
 
 ### 書き方のルール
@@ -13,6 +14,18 @@
 - GitHub の「Commits」画面でも、日付ごとの変更内容と差分（どこが変わったか）を確認できる
 
 ---
+
+## 2026-12-15
+- ページごとに別々のURLを持つ形に変更（1つのファイルを6ページに分けた）
+  - ホーム `/`、会社情報 `/company/`、価値観 `/mindset/`、働く環境 `/workstyle/`、事業内容 `/business/`、インターン募集 `/internship/`
+  - お問い合わせは今まで通りホームの一番下（`/#contact`）
+- 見た目・文章・電話番号・ペンギンのアニメーションは変更なし
+- 全ページ共通のデザインと動きを `assets/` にまとめた
+- ページごとにタブのタイトルと説明文を付けた（文章は各ページの既存の文から）
+- オープニングは最初に開いたページだけで流れるようにした（「Opening再生」ボタンでいつでも再生できる）
+- ページを移るときの波の演出は、移動先のページで波が引く形に変更
+- クッキーのお知らせを閉じると、同じ訪問中は他のページでも閉じたままになるようにした
+- 旧URL `penguins_website_index.html`（`#business` などの付いたものも含む）は、対応する新しいページへ自動で移動
 
 ## 2026-12-10
 

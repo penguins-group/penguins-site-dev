@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <title>価値観 | 株式会社ペンギンズ</title>
+  <meta name="description" content="同世代を、本気でぶっちぎれ。私たちが大切にする行動指針と基準。">
+
+  <!-- Rich Link: OGP / Twitter Card (SNS・チャット共有時の大判カード表示) -->
+  <link rel="canonical" href="https://penguins-group.github.io/penguins-site/">
+  <meta name="theme-color" content="#1F3F5A">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 0 148 148'%3E%3Cpath fill='%23141414' d='M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z'/%3E %3Ccircle cx='72.2' cy='22.2' r='2.1' fill='%23FFFFFF'/%3E %3Cpath fill='%23141414' d='M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z'/%3E %3Cpath fill='%23141414' d='M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z'/%3E %3Cpath fill='%23141414' d='M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z'/%3E %3Cpath fill='%23141414' d='M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z'/%3E %3Cpath fill='%23141414' d='M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="株式会社ペンギンズ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://penguins-group.github.io/penguins-site/">
+  <meta property="og:title" content="株式会社ペンギンズ | 同世代を、本気でぶっちぎれ。">
+  <meta property="og:description" content="成長は、待っていても始まらない。本気でやるやつだけが、前に出る。株式会社ペンギンズ コーポレート・インターン採用サイト。">
+  <meta property="og:image" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta property="og:image:secure_url" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="株式会社ペンギンズ ロゴと「同世代を、本気でぶっちぎれ。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="株式会社ペンギンズ | 同世代を、本気でぶっちぎれ。">
+  <meta name="twitter:description" content="成長は、待っていても始まらない。本気でやるやつだけが、前に出る。株式会社ペンギンズ コーポレート・インターン採用サイト。">
+  <meta name="twitter:image" content="https://penguins-group.github.io/penguins-site/ogp.png">
+  <meta name="twitter:image:alt" content="株式会社ペンギンズ ロゴと「同世代を、本気でぶっちぎれ。」">
+
+  <!-- Google Fonts: Noto Sans JP Only -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+
+  <!-- 共通デザイン -->
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+    /* Decide before the first paint: skip the opening on later pages / keep the wave covering while arriving */
+    (function () {
+      try {
+        var d = document.documentElement;
+        if (sessionStorage.getItem('pg-opened')) d.classList.add('pg-skip-opening');
+        if (sessionStorage.getItem('pg-wave')) d.classList.add('pg-arriving');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="mindset" data-root="../">
+
+  <!-- ========================================================================
+       SHARED SVG DEFINITIONS
+       - Official Right-Facing Penguin Silhouette Logo + PENGUINS Serif Wordmark
+       - Official SKILL.md Iceberg Ridge Polygons
+       - Paired 2-Penguin Swimming Formation (Spaced +3mm / ~14px further apart!)
+       ======================================================================== -->
+  <svg width="0" height="0" class="hidden decor-no-pointer" aria-hidden="true">
+    <!-- Official Penguin Silhouette Mark (Dark #141414) -->
+    <symbol id="penguin-mark-dark" viewBox="0 0 120 148">
+      <path fill="#141414" d="M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z"/>
+      <circle cx="72.2" cy="22.2" r="2.1" fill="#FFFFFF"/>
+      <path fill="#141414" d="M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z"/>
+      <path fill="#141414" d="M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z"/>
+      <path fill="#141414" d="M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z"/>
+      <path fill="#141414" d="M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z"/>
+      <path fill="#141414" d="M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z"/>
+    </symbol>
+
+    <!-- Official Penguin Silhouette Mark (White #FFFFFF) -->
+    <symbol id="penguin-mark-light" viewBox="0 0 120 148">
+      <path fill="#FFFFFF" d="M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z"/>
+      <circle cx="72.2" cy="22.2" r="2.1" fill="#1F3F5A"/>
+      <path fill="#FFFFFF" d="M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z"/>
+      <path fill="#FFFFFF" d="M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z"/>
+      <path fill="#FFFFFF" d="M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z"/>
+      <path fill="#FFFFFF" d="M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z"/>
+      <path fill="#FFFFFF" d="M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z"/>
+    </symbol>
+
+    <!-- Full Vertical Logo Lockup (Dark) -->
+    <symbol id="penguins-logo-vertical-dark" viewBox="0 0 280 205">
+      <use href="#penguin-mark-dark" x="80" y="2" width="120" height="146"></use>
+      <text x="140" y="190" text-anchor="middle" fill="#141414" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="38" letter-spacing="2.5">PENGUINS</text>
+    </symbol>
+
+    <!-- Full Vertical Logo Lockup (White) -->
+    <symbol id="penguins-logo-vertical-light" viewBox="0 0 280 205">
+      <use href="#penguin-mark-light" x="80" y="2" width="120" height="146"></use>
+      <text x="140" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="38" letter-spacing="2.5">PENGUINS</text>
+    </symbol>
+
+    <!-- Horizontal Header Brand Lockup (Dark) -->
+    <symbol id="penguins-logo-horizontal-dark" viewBox="0 0 232 54">
+      <use href="#penguin-mark-dark" x="2" y="2" width="40" height="49"></use>
+      <text x="50" y="36" fill="#141414" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="2.2">PENGUINS</text>
+    </symbol>
+
+    <!-- SKILL.md Measured Iceberg Ridge Polygons -->
+    <symbol id="iceberg-ridge-back" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="0,100 8,62 15,74 27,30 36,52 47,8 55,34 63,22 74,50 84,12 93,40 100,28 100,100" fill="currentColor"/>
+    </symbol>
+    <symbol id="iceberg-ridge-front" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="0,100 10,66 19,80 33,36 43,58 56,20 66,48 78,30 90,60 100,42 100,100" fill="currentColor"/>
+    </symbol>
+
+    <!-- Single Swimming Penguin (Same round character as the shore parade: round head, dot eye, short beak,
+         white belly, oval flipper, two round feet — drawn in a horizontal swim pose, light tones for navy backgrounds) -->
+    <symbol id="swimming-penguin-light" viewBox="0 0 130 64">
+      <line x1="3" y1="27" x2="15" y2="27" stroke="#9CC4E0" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+      <line x1="6" y1="42" x2="17" y2="42" stroke="#D3E6F2" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <ellipse class="swim-foot-a" cx="29" cy="31" rx="5.5" ry="2.8" fill="#9CC4E0"/>
+      <ellipse class="swim-foot-b" cx="28.5" cy="38.5" rx="5.5" ry="2.8" fill="#9CC4E0"/>
+      <path fill="#D3E6F2" d="M32,35 C32,28 40,23 52,21.5 C62,20 72,19.5 80,17 C84,15.5 88,15 92,15.5 C98,16.5 102,20 103.5,24 L112,26.6 C113.5,27.1 113.5,28.6 112,29.2 L103.5,31.4 C102,38 96,43 86,45.5 C76,48 58,48 46,46 C37,44.5 32,40.5 32,35 Z"/>
+      <path fill="#FFFFFF" d="M46,40 C56,37.5 72,37 86,38 C93,38.5 97,40 95,42.2 C90,45.5 76,47 62,47 C52,47 46,45.5 44.5,43.5 C43.8,42.3 44.5,40.8 46,40 Z"/>
+      <circle cx="95" cy="22" r="2.2" fill="#1F3F5A"/>
+      <path class="swim-flipper" fill="#6E9EC2" d="M62,31 C57,35 54,41 56,44 C58.5,45.5 64,40 67,33 Z"/>
+    </symbol>
+
+    <!-- Fix #3: Paired 2-Penguin Swimming Pod with +3mm (~14px extra, ~26px clear gap & 8px vertical stagger) -->
+    <symbol id="swimming-penguin-pair" viewBox="0 0 226 84">
+      <!-- Companion Penguin (Trailing cleanly behind with ~26px visual gap & 10px vertical offset) -->
+      <g transform="translate(0, 26) scale(0.76)">
+        <use href="#swimming-penguin-light" width="130" height="64"></use>
+      </g>
+      <!-- Lead Penguin (Spaced +14px further forward than before: x=92 instead of x=56) -->
+      <g transform="translate(92, 4) scale(0.95)">
+        <use href="#swimming-penguin-light" width="130" height="64"></use>
+      </g>
+      <!-- Delicate Bubbles in the Gap -->
+      <circle cx="98" cy="36" r="2.1" fill="#9CC4E0" opacity="0.68"/>
+      <circle cx="88" cy="30" r="1.5" fill="#D3E6F2" opacity="0.58"/>
+    </symbol>
+
+    <!-- Upward Swimming Penguin (Swim-to-Top Button) -->
+    <symbol id="swimming-penguin-up" viewBox="0 0 64 84">
+      <path fill="#FFFFFF" d="M32,8 L36,20 C43,27 46,41 44,58 C43,66 38,72 32,74 C26,72 21,66 20,58 C18,41 21,27 28,20 Z"/>
+      <path fill="#9CC4E0" opacity="0.5" d="M32,26 C37,31 39,43 38,57 C37,63 35,67 32,68 C29,67 27,63 26,57 C25,43 27,31 32,26 Z"/>
+      <path fill="#FFFFFF" d="M21,34 C13,41 10,50 12,53 C14,54 18,48 21,42 Z"/>
+      <path fill="#FFFFFF" d="M43,34 C51,41 54,50 52,53 C50,54 46,48 43,42 Z"/>
+      <circle cx="32" cy="21" r="1.8" fill="#1F3F5A"/>
+      <circle cx="27" cy="79" r="2" fill="#9CC4E0"/>
+      <circle cx="37" cy="81" r="1.5" fill="#D3E6F2"/>
+    </symbol>
+  </svg>
+
+  <!-- ========================================================================
+       1) OPENING SPLASH LOADER (#penguin-loader)
+       ======================================================================== -->
+  <div id="penguin-loader" role="status" aria-live="polite" aria-label="読み込み中">
+    <svg class="iceberg-svg-back w-[82%] sm:w-[56%] h-40 sm:h-60 text-pg-peakBackDark" aria-hidden="true">
+      <use href="#iceberg-ridge-back"></use>
+    </svg>
+    <svg class="iceberg-svg-front w-[58%] sm:w-[38%] h-28 sm:h-44 text-pg-peakFrontDark opacity-75" aria-hidden="true">
+      <use href="#iceberg-ridge-front"></use>
+    </svg>
+
+    <div class="layer-content flex flex-col items-center px-6 w-full max-w-sm">
+      <p class="pg-kicker-light mb-2 tracking-[0.16em]">PENGUINS INC.</p>
+      <p class="text-sm font-bold text-white/90 mb-12">同世代を、本気でぶっちぎれ。</p>
+
+      <div class="relative w-[240px] pt-12 pb-3">
+        <div
+          id="loader-penguin-wrap"
+          class="absolute top-0 left-0 -translate-x-1/2 transition-[left] duration-75 ease-linear decor-no-pointer"
+          style="left: 0%;"
+        >
+          <svg class="w-11 h-12 waddle-rig is-waddling" viewBox="0 0 64 72" aria-hidden="true">
+            <g class="pg-body-group">
+              <ellipse class="pg-foot-l" cx="25" cy="64" rx="5.5" ry="2.6" fill="#9CC4E0"/>
+              <ellipse class="pg-foot-r" cx="38" cy="64" rx="5.5" ry="2.6" fill="#9CC4E0"/>
+              <path fill="#FFFFFF" d="M20,30 C21,17 27,10 35,10 C40,10 43.5,12.5 46,15 L55,17.5 C56.5,18 56.5,19.5 55,20.2 L46,23.5 C48,32 49,46 46,58 C44,62 39,63 32,63 C24,63 19,60 18,54 C16,45 18,36 20,30 Z"/>
+              <path fill="#EEF5FA" d="M26,30 C26,24 31,22 36,24 C40,26 42,38 41,53 C40,58 36,60 32,60 C27,60 24,57 24,51 C24,43 25,35 26,30 Z"/>
+              <path class="pg-wing" fill="#2E5A7D" d="M28,29 C23,37 21,47 23.5,52 C26,53 30,45 32,33 Z"/>
+              <circle cx="40.5" cy="16.5" r="1.9" fill="#1F3F5A"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="loader-footprints" class="flex items-center justify-between px-2 mb-2 h-2 decor-no-pointer" aria-hidden="true">
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+          <span class="footprint-dot"></span>
+        </div>
+
+        <div class="w-[240px] h-[6px] rounded-full bg-pg-peakBackDark overflow-hidden border border-white/15">
+          <div id="loader-bar-fill" class="h-full rounded-full bg-gradient-to-r from-pg-navyKicker to-white transition-[width] duration-75 ease-linear" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between w-[240px] text-xs font-bold tracking-widest text-pg-navyKicker mt-1">
+        <span>LOADING...</span>
+        <span id="loader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2) PAGE TRANSITION CURTAIN (#page-transition-overlay — 1.80s Swimming Flock)
+       ======================================================================== -->
+  <div id="page-transition-overlay" class="decor-no-pointer" aria-hidden="true">
+    <div id="page-transition-wave">
+      <svg class="iceberg-svg-back right-12 w-[55%] h-36 text-pg-peakBackDark/70"><use href="#iceberg-ridge-back"></use></svg>
+
+      <div id="transition-pod-track" class="layer-content flex flex-col items-center gap-3.5">
+        <div class="relative flex items-center gap-7">
+          <div class="flex flex-col gap-4 -mr-1 opacity-85">
+            <svg class="w-20 h-10 swim-penguin-anim"><use href="#swimming-penguin-light"></use></svg>
+            <svg class="w-16 h-8 swim-penguin-anim ml-6" style="animation-delay: -0.6s;"><use href="#swimming-penguin-light"></use></svg>
+          </div>
+          <div class="relative">
+            <svg class="w-32 sm:w-36 h-16 sm:h-20 swim-penguin-anim" style="animation-delay: -0.25s;"><use href="#swimming-penguin-light"></use></svg>
+            <svg class="absolute -left-6 top-3 w-12 h-10 overflow-visible" viewBox="0 0 40 30">
+              <circle class="swim-bubble-1" cx="32" cy="14" r="3.2" fill="#9CC4E0"/>
+              <circle class="swim-bubble-2" cx="22" cy="20" r="2.2" fill="#FFFFFF"/>
+              <circle class="swim-bubble-3" cx="26" cy="8" r="2.5" fill="#D3E6F2"/>
+            </svg>
+          </div>
+        </div>
+        <p id="transition-page-label" class="text-xs font-bold tracking-[0.16em] text-pg-navyKicker uppercase">PENGUINS</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3) STICKY FLEX GLOBAL HEADER (68px Fixed, Zero Vertical Text Wrapping)
+       ======================================================================== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-40 h-[68px] bg-white/95 backdrop-blur-md border-b border-pg-rule transition-shadow">
+    <div class="header-inner">
+
+      <!-- Left Area: Official Horizontal Logo + Search Icon Button + Opening Replay Pill -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <a
+          href="../"
+          data-nav-page="home"
+          class="group inline-flex items-center justify-center py-1 focus:outline-none cursor-pointer shrink-0"
+          aria-label="株式会社ペンギンズ ホームへ戻る"
+        >
+          <svg class="w-[132px] sm:w-[164px] h-[34px] sm:h-[38px] transition-transform duration-200 group-hover:-translate-y-0.5 decor-no-pointer" aria-hidden="true">
+            <use href="#penguins-logo-horizontal-dark"></use>
+          </svg>
+        </a>
+
+        <button
+          id="open-search-btn"
+          type="button"
+          aria-label="サイト内検索を開く"
+          title="サイト内検索"
+          class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-full bg-pg-ice hover:bg-pg-card/80 border border-pg-card text-pg-navy transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 decor-no-pointer" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round"></line>
+          </svg>
+        </button>
+
+        <button
+          id="replay-opening-btn"
+          type="button"
+          title="オープニングのペンギンアニメーションを再生"
+          class="inline-flex items-center justify-center gap-1.5 h-[36px] px-3 rounded-full bg-white hover:bg-pg-ice border border-pg-rule text-[12px] font-bold text-pg-deep hover:text-pg-navy transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-3.5 h-4 decor-no-pointer shrink-0" aria-hidden="true"><use href="#penguin-mark-dark"></use></svg>
+          <span>Opening再生</span>
+        </button>
+      </div>
+
+      <!-- Right Area: Wide-Desktop Horizontal Nav (>=1120px) + Contact Pill + 2-Line Menu Pill -->
+      <div class="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0">
+        <nav aria-label="メインナビゲーション" class="header-desktop-nav mr-1">
+          <a href="../" data-nav-page="home" class="header-nav-link">ホーム</a>
+          <a href="../company/" data-nav-page="company" class="header-nav-link">会社情報</a>
+          <a href="../mindset/" data-nav-page="mindset" class="header-nav-link">価値観</a>
+          <a href="../workstyle/" data-nav-page="workstyle" class="header-nav-link">働く環境</a>
+          <a href="../business/" data-nav-page="business" class="header-nav-link">事業内容</a>
+          <a href="../internship/" data-nav-page="internship" class="header-nav-link">インターン募集</a>
+        </nav>
+
+        <a
+          href="../#contact"
+          data-nav-page="home"
+          data-nav-target="contact"
+          class="hidden sm:inline-flex items-center justify-center h-[38px] px-[18px] rounded-full bg-pg-navy hover:bg-pg-deep text-white text-[13px] font-bold transition-colors cursor-pointer shrink-0"
+        >
+          <span>お問い合わせ</span>
+        </a>
+
+        <button
+          id="open-menu-btn"
+          type="button"
+          aria-label="メニューを開閉する"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center gap-[8px] h-[38px] px-[14px] rounded-full bg-pg-ice hover:bg-pg-card/80 border border-pg-card text-[12.5px] font-bold text-pg-navy transition-colors cursor-pointer shrink-0"
+        >
+          <span id="menu-btn-label">メニュー</span>
+          <span class="relative w-4 h-3 flex flex-col justify-between decor-no-pointer shrink-0">
+            <span id="burger-line-1" class="block w-4 h-[2px] rounded-full bg-pg-navy transition-transform duration-200 origin-center"></span>
+            <span id="burger-line-2" class="block w-4 h-[2px] rounded-full bg-pg-navy transition-transform duration-200 origin-center"></span>
+          </span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Header Bottom Edge: Scroll Progress Bar + Waddling/Sliding Penguin -->
+    <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-pg-rule/75 decor-no-pointer">
+      <div
+        id="scroll-progress-fill"
+        class="h-full bg-gradient-to-r from-pg-deep to-pg-navy rounded-r-full transition-[width] duration-75 ease-out"
+        style="width: 0%;"
+      ></div>
+
+      <div
+        id="header-penguin-anchor"
+        class="absolute -top-[19px] transition-[left] duration-75 ease-out"
+        style="left: 18px;"
+      >
+        <div id="header-penguin-dir" class="transition-transform duration-150">
+          <svg id="header-penguin" class="w-[22px] h-[24px] waddle-rig overflow-visible" viewBox="0 0 64 72" aria-hidden="true">
+            <g class="pg-slide-sparkles">
+              <line x1="-18" y1="54" x2="-4" y2="54" stroke="#2E5A7D" stroke-width="3" stroke-linecap="round"/>
+              <line x1="-12" y1="46" x2="-2" y2="46" stroke="#9CC4E0" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="-22" cy="50" r="2.2" fill="#6E9EC2"/>
+            </g>
+            <g class="pg-body-group">
+              <ellipse class="pg-foot-l" cx="25" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+              <ellipse class="pg-foot-r" cx="38" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+              <path fill="#1F3F5A" d="M20,30 C21,17 27,10 35,10 C40,10 43.5,12.5 46,15 L56,17.8 C57.5,18.2 57.5,19.8 56,20.5 L46,23.8 C48,32 49,46 46,58 C44,62 39,63 32,63 C24,63 19,60 18,54 C16,45 18,36 20,30 Z"/>
+              <path fill="#FFFFFF" d="M27,29 C27,23 32,22 37,24 C41,26 43,38 42,53 C41,58 37,60 33,60 C28,60 25,57 25,51 C25,43 26,35 27,29 Z"/>
+              <path class="pg-wing" fill="#2E5A7D" d="M28,29 C23,37 21,47 23.5,52 C26,53 30,45 32,33 Z"/>
+              <circle cx="40.5" cy="16.5" r="2.1" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       RIGHT SLIDING NAVIGATION DRAWER (20px Rounded, All data-nav-page)
+       ======================================================================== -->
+  <div id="menu-drawer" class="fixed inset-0 z-50 hidden pointer-events-none" aria-hidden="true">
+    <div id="menu-overlay" class="absolute inset-0 bg-pg-navy/40 backdrop-blur-xs"></div>
+
+    <nav
+      aria-label="サイトマップメニュー"
+      class="absolute top-[78px] right-3 sm:right-6 lg:right-8 bottom-4 w-[calc(100%-1.5rem)] max-w-md bg-white rounded-[20px] border border-pg-rule shadow-2xl flex flex-col justify-between overflow-y-auto"
+    >
+      <div class="p-6 sm:p-8 relative z-10">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="pg-kicker mb-2">NAVIGATION</p>
+            <div class="pg-short-rule"></div>
+          </div>
+          <button id="close-menu-btn" type="button" aria-label="メニューを閉じる" class="w-9 h-9 rounded-full bg-pg-ice hover:bg-pg-card flex items-center justify-center text-pg-navy transition-colors cursor-pointer">
+            <svg class="w-4 h-4 decor-no-pointer" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="space-y-1.5 mt-4">
+          <li>
+            <a href="../" data-nav-page="home" class="w-full px-4 py-3 rounded-xl hover:bg-pg-ice flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-ink group-hover:text-pg-navy">ホーム</span>
+              <span class="text-xs font-bold text-pg-mute group-hover:text-pg-navy">HOME</span>
+            </a>
+          </li>
+          <li>
+            <a href="../company/" data-nav-page="company" class="w-full px-4 py-3 rounded-xl hover:bg-pg-ice flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-ink group-hover:text-pg-navy">会社情報</span>
+              <span class="text-xs font-bold text-pg-mute group-hover:text-pg-navy">COMPANY</span>
+            </a>
+          </li>
+          <li>
+            <a href="../mindset/" data-nav-page="mindset" class="w-full px-4 py-3 rounded-xl hover:bg-pg-ice flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-ink group-hover:text-pg-navy">価値観</span>
+              <span class="text-xs font-bold text-pg-mute group-hover:text-pg-navy">MINDSET</span>
+            </a>
+          </li>
+          <li>
+            <a href="../workstyle/" data-nav-page="workstyle" class="w-full px-4 py-3 rounded-xl hover:bg-pg-ice flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-ink group-hover:text-pg-navy">働く環境</span>
+              <span class="text-xs font-bold text-pg-mute group-hover:text-pg-navy">WORK STYLE</span>
+            </a>
+          </li>
+          <li class="bg-pg-ice/70 rounded-2xl p-2">
+            <a href="../business/" data-nav-page="business" class="w-full px-3 py-2.5 rounded-xl hover:bg-white flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-ink group-hover:text-pg-navy">事業内容</span>
+              <span class="text-xs font-bold text-pg-mute group-hover:text-pg-navy">BUSINESS</span>
+            </a>
+            <div class="pl-4 pr-2 pb-2 pt-1 space-y-1">
+              <a href="../business/#telecom-infrastructure" data-nav-page="business" data-nav-target="telecom-infrastructure" class="block w-full text-left px-3 py-1.5 rounded-full hover:bg-white text-xs font-medium text-pg-sub hover:text-pg-navy transition-colors cursor-pointer">
+                — 通信インフラ
+              </a>
+              <a href="../business/#renewable-energy" data-nav-page="business" data-nav-target="renewable-energy" class="block w-full text-left px-3 py-1.5 rounded-full hover:bg-white text-xs font-medium text-pg-sub hover:text-pg-navy transition-colors cursor-pointer">
+                — 再生可能エネルギー
+              </a>
+              <a href="../business/#energy-consulting" data-nav-page="business" data-nav-target="energy-consulting" class="block w-full text-left px-3 py-1.5 rounded-full hover:bg-white text-xs font-medium text-pg-sub hover:text-pg-navy transition-colors cursor-pointer">
+                — エネルギーコンサルティング
+              </a>
+              <a href="../business/#human-resources" data-nav-page="business" data-nav-target="human-resources" class="block w-full text-left px-3 py-1.5 rounded-full hover:bg-white text-xs font-medium text-pg-sub hover:text-pg-navy transition-colors cursor-pointer">
+                — 人材事業
+              </a>
+            </div>
+          </li>
+          <li>
+            <a href="../internship/" data-nav-page="internship" class="w-full px-4 py-3 rounded-xl hover:bg-pg-ice flex items-center justify-between text-left group transition-colors cursor-pointer">
+              <span class="text-sm sm:text-base font-bold text-pg-navy">インターン募集</span>
+              <span class="rounded-full bg-pg-navy text-white text-[10px] font-bold px-2.5 py-0.5">RECRUIT</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="mt-6 pt-6 border-t border-pg-rule space-y-2.5">
+          <a href="../#contact" data-nav-page="home" data-nav-target="contact" class="btn-pill-primary w-full">
+            <span>お問い合わせはこちらから</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="tel:09012791907" class="btn-pill-secondary w-full text-xs">
+            <span>電話で問い合わせる（090-1279-1907）</span>
+          </a>
+          <button id="drawer-replay-opening-btn" type="button" class="w-full py-2 text-xs font-bold text-pg-deep hover:text-pg-navy underline cursor-pointer">
+            オープニングのペンギンアニメを再生する
+          </button>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden bg-pg-ice px-6 sm:px-8 py-5 border-t border-pg-rule shrink-0">
+        <svg class="iceberg-svg-front w-44 h-14 text-pg-card" aria-hidden="true"><use href="#iceberg-ridge-front"></use></svg>
+        <p class="layer-content text-xs font-bold text-pg-ink">株式会社ペンギンズ</p>
+        <p class="layer-content text-[11px] text-pg-sub mt-0.5">同世代を、本気でぶっちぎれ。</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       SEARCH MODAL (20px Rounded, All Quick Links use data-nav-page)
+       ======================================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden pointer-events-none" role="dialog" aria-modal="true" aria-label="サイト内検索">
+    <div id="search-backdrop" class="absolute inset-0 bg-pg-navy/45 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-2xl mx-auto mt-20 sm:mt-28 px-4">
+      <div class="bg-white rounded-[20px] border border-pg-rule shadow-2xl p-6 sm:p-9 overflow-hidden">
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <p class="pg-kicker mb-1.5">SEARCH</p>
+            <div class="pg-short-rule mb-2.5"></div>
+            <p class="text-lg font-bold text-pg-ink">サイト内キーワード検索</p>
+          </div>
+          <button id="close-search-btn" type="button" aria-label="検索を閉じる" class="w-9 h-9 rounded-full bg-pg-ice hover:bg-pg-card flex items-center justify-center text-pg-navy transition-colors cursor-pointer">
+            <svg class="w-4 h-4 decor-no-pointer" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <form id="site-search-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="site-search-input" type="search" placeholder="例：インターン、エネルギー、人材、働く環境、会社情報" class="pg-input flex-1" aria-label="検索ワード">
+          <button type="submit" class="btn-pill-primary shrink-0">検索する</button>
+        </form>
+
+        <div id="site-search-results" class="mt-6 divide-y divide-pg-rule border-t border-pg-rule hidden"></div>
+
+        <div class="mt-6 pt-5 border-t border-pg-rule flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-pg-mute font-medium mr-1">クイック移動：</span>
+          <a href="../" data-nav-page="home" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">ホーム</a>
+          <a href="../company/" data-nav-page="company" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">会社情報</a>
+          <a href="../mindset/" data-nav-page="mindset" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">価値観</a>
+          <a href="../workstyle/" data-nav-page="workstyle" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">働く環境</a>
+          <a href="../business/" data-nav-page="business" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">事業内容</a>
+          <a href="../internship/" data-nav-page="internship" class="rounded-full bg-pg-ice hover:bg-pg-card px-3.5 py-1.5 font-bold text-pg-navy transition-colors cursor-pointer">インターン募集</a>
+          <a href="../#contact" data-nav-page="home" data-nav-target="contact" class="rounded-full bg-pg-navy text-white px-3.5 py-1.5 font-bold transition-colors cursor-pointer">お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN APPLICATION VIEWS (ALL 6 SIBLING PAGES CLEANLY BALANCED & CLOSED)
+       1. #page-home
+       2. #page-company
+       3. #page-mindset
+       4. #page-workstyle
+       5. #page-business
+       6. #page-internship
+       ======================================================================== -->
+  <main id="app-main" class="pt-[68px]">
+
+    <!-- ======================================================================
+         VIEW 3: MINDSET (#page-mindset — SECTION 02)
+         ====================================================================== -->
+    <div id="page-mindset" class="page-view is-active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2 text-xs text-pg-mute font-medium">
+            <a href="../" data-nav-page="home" class="hover:text-pg-navy cursor-pointer">ホーム</a>
+            <span>/</span>
+            <span class="text-pg-ink font-bold">価値観</span>
+          </div>
+          <a href="../" data-nav-page="home" class="rounded-full bg-pg-ice hover:bg-pg-card px-4 py-1.5 text-xs font-bold text-pg-navy transition-colors cursor-pointer">
+            ← ホームへ戻る
+          </a>
+        </div>
+
+        <section class="reveal page-hero p-8 sm:p-14 lg:p-16">
+          <div class="ambient-pair-ltr decor-no-pointer" aria-hidden="true">
+            <svg class="w-full h-full swim-penguin-anim"><use href="#swimming-penguin-pair"></use></svg>
+          </div>
+          <div class="ambient-pair-rtl decor-no-pointer" aria-hidden="true">
+            <div class="ambient-pair-rtl-inner">
+              <svg class="w-full h-full swim-penguin-anim" style="animation-delay: -0.9s;"><use href="#swimming-penguin-pair"></use></svg>
+            </div>
+          </div>
+          <svg class="iceberg-svg-back w-[72%] sm:w-[48%] h-36 sm:h-52 text-pg-peakBackDark" aria-hidden="true"><use href="#iceberg-ridge-back"></use></svg>
+          <svg class="iceberg-svg-front w-[52%] sm:w-[34%] h-24 sm:h-36 text-pg-peakFrontDark opacity-75" aria-hidden="true"><use href="#iceberg-ridge-front"></use></svg>
+
+          <div class="layer-content max-w-3xl">
+            <p class="pg-kicker-light mb-2.5">SECTION 02</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">価値観</h1>
+            <div class="pg-short-rule-light mb-4"></div>
+            <p class="text-sm sm:text-base text-pg-card">同世代を、本気でぶっちぎれ。私たちが大切にする行動指針と基準。</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-14">
+        <div class="reveal ice-box p-8 sm:p-12">
+          <svg class="iceberg-svg-front w-52 h-24 text-pg-card/70" aria-hidden="true"><use href="#iceberg-ridge-front"></use></svg>
+          <div class="layer-content">
+            <p class="pg-kicker mb-2.5">STATEMENT</p>
+            <div class="pg-short-rule mb-5"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pg-ink leading-[1.5] mb-6">
+              成長は、待っていても始まらない。<br>
+              本気でやるやつだけが、前に出る。
+            </h2>
+            <p class="text-sm sm:text-base text-pg-sub leading-[2.0] font-medium">
+              私たちが見ているのは、今の実力じゃない。どこまでやるか。どこまで本気になれるか。そこだけだ。<br>
+              本気の人間が集まり、互いに基準を引き上げ続ける。それが、この場所だ。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <article class="reveal pg-num-card p-7">
+            <span class="inline-flex items-center rounded-full bg-pg-navy text-white px-3.5 py-1 text-xs font-bold mb-4">01</span>
+            <h3 class="text-lg font-bold text-pg-ink mb-3">ファーストペンギンであれ</h3>
+            <p class="text-sm text-pg-sub leading-[1.85]">
+              指示を待つのではなく、誰よりも先に海へ飛び込み、自ら挑戦する人にこそ最大の成長機会が集まります。
+            </p>
+          </article>
+
+          <article class="reveal reveal-delay-1 pg-num-card p-7">
+            <span class="inline-flex items-center rounded-full bg-pg-navy text-white px-3.5 py-1 text-xs font-bold mb-4">02</span>
+            <h3 class="text-lg font-bold text-pg-ink mb-3">今の実力より覚悟と熱量</h3>
+            <p class="text-sm text-pg-sub leading-[1.85]">
+              スタート時点のスキルや経験は問いません。どこまで本気でやり抜くかという姿勢を評価します。
+            </p>
+          </article>
+
+          <article class="reveal reveal-delay-2 pg-num-card p-7">
+            <span class="inline-flex items-center rounded-full bg-pg-navy text-white px-3.5 py-1 text-xs font-bold mb-4">03</span>
+            <h3 class="text-lg font-bold text-pg-ink mb-3">基準の高さをスタンダードに</h3>
+            <p class="text-sm text-pg-sub leading-[1.85]">
+              当たり前を疑い、高い熱量を持つ仲間と切磋琢磨することで、昨日より確かな一歩を前へ進めます。
+            </p>
+          </article>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="../internship/" data-nav-page="internship" class="btn-pill-primary">インターン募集へ →</a>
+          <a href="../#contact" data-nav-page="home" data-nav-target="contact" class="btn-pill-secondary">お問い合わせへ →</a>
+          <a href="../" data-nav-page="home" class="btn-pill-secondary">← ホームへ戻る</a>
+        </div>
+      </section>
+    </div><!-- /#page-mindset -->
+
+  </main>
+
+  <!-- ========================================================================
+       4) CLEAN SHORE PENGUIN PARADE ABOVE FOOTER
+       (Fix #2: Speech Bubbles Completely Removed, height: 64px, Never Clipped!)
+       ======================================================================== -->
+  <div aria-label="氷山の岸辺を歩くペンギン" class="shore-parade-stage flex items-end select-none mt-4">
+    <div class="shore-parade-flock flex items-end gap-3.5 pb-0.5">
+      <!-- Follower Penguin 2 -->
+      <button type="button" class="shore-penguin-item" aria-label="ミニペンギン">
+        <svg class="w-6 h-7 waddle-rig is-waddling" style="animation-delay: -0.28s;" viewBox="0 0 64 72">
+          <g class="pg-body-group">
+            <ellipse class="pg-foot-l" cx="25" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <ellipse class="pg-foot-r" cx="38" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <path fill="#1F3F5A" d="M20,30 C21,17 27,10 35,10 C40,10 43.5,12.5 46,15 L55,17.5 C56.5,18 56.5,19.5 55,20.2 L46,23.5 C48,32 49,46 46,58 C44,62 39,63 32,63 C24,63 19,60 18,54 C16,45 18,36 20,30 Z"/>
+            <path fill="#FFFFFF" d="M27,29 C27,23 32,22 37,24 C41,26 43,38 42,53 C41,58 37,60 33,60 C28,60 25,57 25,51 C25,43 26,35 27,29 Z"/>
+            <circle cx="40.5" cy="16.5" r="2" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Follower Penguin 1 -->
+      <button type="button" class="shore-penguin-item" aria-label="ミニペンギン">
+        <svg class="w-7 h-8 waddle-rig is-waddling" style="animation-delay: -0.14s;" viewBox="0 0 64 72">
+          <g class="pg-body-group">
+            <ellipse class="pg-foot-l" cx="25" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <ellipse class="pg-foot-r" cx="38" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <path fill="#1F3F5A" d="M20,30 C21,17 27,10 35,10 C40,10 43.5,12.5 46,15 L55,17.5 C56.5,18 56.5,19.5 55,20.2 L46,23.5 C48,32 49,46 46,58 C44,62 39,63 32,63 C24,63 19,60 18,54 C16,45 18,36 20,30 Z"/>
+            <path fill="#FFFFFF" d="M27,29 C27,23 32,22 37,24 C41,26 43,38 42,53 C41,58 37,60 33,60 C28,60 25,57 25,51 C25,43 26,35 27,29 Z"/>
+            <circle cx="40.5" cy="16.5" r="2" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Lead Penguin -->
+      <button type="button" class="shore-penguin-item ml-3" aria-label="先頭のペンギン">
+        <svg class="w-9 h-10 waddle-rig is-waddling" viewBox="0 0 64 72">
+          <g class="pg-body-group">
+            <ellipse class="pg-foot-l" cx="25" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <ellipse class="pg-foot-r" cx="38" cy="65" rx="5.5" ry="2.8" fill="#2E5A7D"/>
+            <path fill="#1F3F5A" d="M20,30 C21,17 27,10 35,10 C40,10 43.5,12.5 46,15 L56,17.8 C57.5,18.2 57.5,19.8 56,20.5 L46,23.8 C48,32 49,46 46,58 C44,62 39,63 32,63 C24,63 19,60 18,54 C16,45 18,36 20,30 Z"/>
+            <path fill="#FFFFFF" d="M27,29 C27,23 32,22 37,24 C41,26 43,38 42,53 C41,58 37,60 33,60 C28,60 25,57 25,51 C25,43 26,35 27,29 Z"/>
+            <path class="pg-wing" fill="#2E5A7D" d="M28,29 C23,37 21,47 23.5,52 C26,53 30,45 32,33 Z"/>
+            <circle cx="40.5" cy="16.5" r="2.1" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       COMMON ROUNDED #1F3F5A FOOTER (ALL 9 LINKS USE data-nav-page)
+       ======================================================================== -->
+  <footer id="site-footer" class="bg-pg-navy text-white rounded-t-[24px] pt-16 pb-28 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="ambient-pair-ltr decor-no-pointer" aria-hidden="true">
+      <svg class="w-full h-full swim-penguin-anim"><use href="#swimming-penguin-pair"></use></svg>
+    </div>
+    <div class="ambient-pair-rtl decor-no-pointer" aria-hidden="true">
+      <div class="ambient-pair-rtl-inner">
+        <svg class="w-full h-full swim-penguin-anim" style="animation-delay: -1.2s;"><use href="#swimming-penguin-pair"></use></svg>
+      </div>
+    </div>
+
+    <svg class="iceberg-svg-back w-[68%] sm:w-[44%] h-36 sm:h-52 text-pg-peakBackDark" aria-hidden="true">
+      <use href="#iceberg-ridge-back"></use>
+    </svg>
+    <svg class="iceberg-svg-front w-[46%] sm:w-[30%] h-24 sm:h-36 text-pg-peakFrontDark opacity-75" aria-hidden="true">
+      <use href="#iceberg-ridge-front"></use>
+    </svg>
+
+    <div class="layer-content max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12">
+
+        <div class="md:col-span-4">
+          <a href="../" data-nav-page="home" class="inline-block text-left group focus:outline-none cursor-pointer">
+            <svg class="w-32 h-24 transition-transform duration-200 group-hover:-translate-y-0.5 decor-no-pointer" aria-label="株式会社ペンギンズ">
+              <use href="#penguins-logo-vertical-light"></use>
+            </svg>
+          </a>
+          <p class="text-xs font-bold text-pg-card mt-3">同世代を、本気でぶっちぎれ。</p>
+        </div>
+
+        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+          <!-- CORPORATE -->
+          <div>
+            <p class="pg-kicker-light mb-3.5">CORPORATE</p>
+            <ul class="space-y-2">
+              <li><a href="../" data-nav-page="home" class="footer-nav-link">ホーム</a></li>
+              <li><a href="../company/" data-nav-page="company" class="footer-nav-link">会社情報</a></li>
+              <li><a href="../mindset/" data-nav-page="mindset" class="footer-nav-link">価値観</a></li>
+              <li><a href="../workstyle/" data-nav-page="workstyle" class="footer-nav-link">働く環境</a></li>
+            </ul>
+          </div>
+
+          <!-- BUSINESS -->
+          <div>
+            <p class="pg-kicker-light mb-3.5">BUSINESS</p>
+            <ul class="space-y-2">
+              <li><a href="../business/" data-nav-page="business" class="footer-nav-link">事業内容</a></li>
+              <li><a href="../business/#telecom-infrastructure" data-nav-page="business" data-nav-target="telecom-infrastructure" class="footer-nav-link">通信インフラ</a></li>
+              <li><a href="../business/#renewable-energy" data-nav-page="business" data-nav-target="renewable-energy" class="footer-nav-link">再生可能エネルギー</a></li>
+              <li><a href="../business/#energy-consulting" data-nav-page="business" data-nav-target="energy-consulting" class="footer-nav-link">エネルギーコンサルティング</a></li>
+              <li><a href="../business/#human-resources" data-nav-page="business" data-nav-target="human-resources" class="footer-nav-link">人材事業</a></li>
+            </ul>
+          </div>
+
+          <!-- RECRUIT & CONTACT -->
+          <div>
+            <p class="pg-kicker-light mb-3.5">RECRUIT &amp; CONTACT</p>
+            <ul class="space-y-2">
+              <li><a href="../internship/" data-nav-page="internship" class="footer-nav-link font-bold text-white">インターン募集</a></li>
+              <li><a href="../#contact" data-nav-page="home" data-nav-target="contact" class="footer-nav-link">お問い合わせ</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-pg-navyRule flex items-center justify-between gap-4 text-xs text-pg-navyNote font-medium">
+        <p>&copy; 株式会社ペンギンズ</p>
+        <span id="footer-page-indicator" class="tracking-widest font-bold">03 / 06</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       5) SWIM-TO-TOP FLOATING BUTTON
+       ======================================================================== -->
+  <button
+    id="swim-top-btn"
+    type="button"
+    aria-label="泳いでページトップへ戻る"
+    title="トップへ戻る"
+    class="fixed right-6 bottom-24 z-30 w-12 h-12 rounded-full bg-pg-navy hover:bg-pg-deep text-white border border-white/25 shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none cursor-pointer group"
+  >
+    <svg class="w-7 h-8 transition-transform duration-200 group-hover:-translate-y-0.5 decor-no-pointer" aria-hidden="true">
+      <use href="#swimming-penguin-up"></use>
+    </svg>
+  </button>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION FOR FORM SUBMISSION
+       ======================================================================== -->
+  <div
+    id="pg-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 sm:right-6 z-50 max-w-sm bg-pg-navy text-white rounded-[20px] border border-white/20 shadow-2xl px-5 py-4 flex items-center gap-3 opacity-0 -translate-y-3 pointer-events-none transition-all duration-300"
+  >
+    <svg class="w-7 h-8 shrink-0 decor-no-pointer" aria-hidden="true"><use href="#penguin-mark-light"></use></svg>
+    <div class="text-xs leading-relaxed">
+      <p class="font-bold text-white">送信が完了しました</p>
+      <p class="text-pg-card mt-0.5">担当者より折り返しご連絡いたします。</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING COOKIE CONSENT BANNER (20px Rounded, Dismissible)
+       ======================================================================== -->
+  <aside
+    id="cookie-banner"
+    aria-label="クッキー利用に関する同意"
+    class="fixed bottom-4 left-4 right-4 z-40 max-w-5xl mx-auto bg-white/95 backdrop-blur-md rounded-[20px] border border-pg-card shadow-xl p-4 sm:p-5 transition-all duration-300"
+  >
+    <button
+      id="cookie-close-btn"
+      type="button"
+      aria-label="バナーを閉じる"
+      class="absolute top-3 right-3 w-8 h-8 rounded-full bg-pg-ice hover:bg-pg-card text-pg-navy flex items-center justify-center transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4 decor-no-pointer" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pr-8">
+      <div class="text-xs sm:text-[13px] text-pg-sub leading-[1.75]">
+        <p>
+          当サイトでは、利便性の向上およびアクセス状況の把握のためにクッキー（Cookie）を使用しています。
+          <button id="cookie-detail-toggle" type="button" class="font-bold text-pg-navy underline hover:text-pg-deep ml-1 cursor-pointer">
+            設定の詳細を見る
+          </button>
+        </p>
+        <div id="cookie-settings-panel" class="hidden mt-3 pt-3 border-t border-pg-rule flex flex-wrap gap-4 text-xs text-pg-ink">
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" checked disabled class="accent-[#1F3F5A]">
+            <span>必須クッキー（常時有効）</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="accent-[#1F3F5A]">
+            <span>アクセス解析クッキー（Google Analytics）</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="cookie-config-btn" type="button" class="btn-pill-secondary py-2 px-5 text-xs">
+          設定する
+        </button>
+        <button id="cookie-accept-btn" type="button" class="btn-pill-primary py-2 px-6 text-xs">
+          同意する
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       BULLETPROOF MULTI-PAGE ROUTER & PENGUIN ANIMATION ENGINE
+       ======================================================================== -->
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,20 @@
-# 公開するファイル以外はすべて除外（旧版HTML・PDFなどは載せない）
+# GitHub に載せるのはサイトのファイルと変更履歴だけ（管理ファイル・資料は手元のみ）
 *
 !.gitignore
-!penguins_website_index.html
-!ogp.png
 !CHANGELOG.md
+!ogp.png
+!index.html
+!penguins_website_index.html
+!/assets/
+!/assets/*.css
+!/assets/*.js
+!/company/
+!/company/index.html
+!/mindset/
+!/mindset/index.html
+!/workstyle/
+!/workstyle/index.html
+!/business/
+!/business/index.html
+!/internship/
+!/internship/index.html

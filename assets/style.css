@@ -1,0 +1,883 @@
+/* 株式会社ペンギンズ 共通デザイン（全ページ共通） */
+/* ==========================================================================
+   1. OFFICIAL DESIGN SYSTEM TOKENS (3-Tone Palette + Rounded Geometry)
+   ========================================================================== */
+:root {
+  --bg-white: #FFFFFF;
+  --bg-ice: #EEF5FA;
+  --bg-ice-mid: #D3E6F2;
+  --ink: #141414;
+  --sub: #55606B;
+  --mute: #9AA5B0;
+  --rule: #E3ECF3;
+  --mid: #6E9EC2;
+  --deep: #2E5A7D;
+  --navy: #1F3F5A;
+  --navy-ridge-back: #2C5372;
+  --navy-ridge-front: #3A6A8E;
+  --navy-kicker: #9CC4E0;
+  --navy-foot-rule: #3A5B76;
+  --navy-foot-text: #9FB8CC;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Decorative layers never intercept pointer events */
+.decor-no-pointer {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+/* ==========================================================================
+   1B. GLOBAL HEADER STRICT NO-WRAP & RESPONSIVE FLEX LAYOUT (Fix #1)
+   ========================================================================== */
+#header a,
+#header button,
+#header span {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 639px) {
+  .header-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+}
+
+.header-desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+
+@media (min-width: 1120px) {
+  .header-desktop-nav {
+    display: flex;
+  }
+}
+
+/* Responsive text: Japanese headings break at phrase boundaries (Chrome/Edge; others ignore) */
+h1, h2, h3 {
+  word-break: auto-phrase;
+}
+
+/* Hero counter "1 / 3" must never stack vertically on phones */
+#hero-slide-counter {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Narrow phones (360〜439px): Opening再生 becomes icon-only so the Menu pill stays inside the viewport */
+@media (max-width: 439px) {
+  #replay-opening-btn {
+    width: 36px;
+    padding: 0;
+  }
+  #replay-opening-btn > span {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   2. STRICT CONTAINMENT FOR ALL ICEBERG & NAVY/ICE CONTAINERS
+   ========================================================================== */
+.hero-card,
+.navy-box,
+.ice-box,
+.page-hero,
+.biz-banner,
+.pg-num-card,
+.pg-static-card,
+#site-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Iceberg Ridge SVGs strictly pinned & clipped inside parent bounds */
+.iceberg-svg-back,
+.iceberg-svg-front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none !important;
+  z-index: 1;
+}
+
+/* Content layer inside containers always sits cleanly above decorative SVGs */
+.layer-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY, CLEAN #EEF5FA CARDS & PILL BUTTONS
+   ========================================================================== */
+.pg-kicker {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.pg-kicker-light {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-kicker);
+}
+
+.pg-short-rule {
+  width: 44px;
+  height: 3.5px;
+  border-radius: 9999px;
+  background-color: var(--deep);
+}
+
+.pg-short-rule-light {
+  width: 44px;
+  height: 3.5px;
+  border-radius: 9999px;
+  background-color: var(--navy-kicker);
+}
+
+/* Clean #EEF5FA 20px Rounded Card — ZERO Dark Navy Top Bar */
+.pg-num-card {
+  background-color: var(--bg-ice);
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pg-num-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(31, 63, 90, 0.15);
+}
+
+/* Completely Static Card for NUMBER Section (Fix #2: Zero Hover/Scroll Animation) */
+.pg-static-section,
+.pg-static-section * {
+  animation: none !important;
+}
+
+.pg-static-card {
+  border-radius: 20px;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.pg-static-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.pg-static-card-ice {
+  background-color: var(--bg-ice);
+  border: 1px solid var(--rule);
+}
+
+.pg-static-card-navy {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Clean #EEF5FA 24px Rounded Container — ZERO Dark Navy Top Bar */
+.ice-box {
+  background-color: var(--bg-ice);
+  border-radius: 24px;
+  border: 1px solid var(--rule);
+}
+
+/* Solid #1F3F5A 24px Rounded Container */
+.navy-box,
+.page-hero {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border-radius: 24px;
+}
+
+/* Solid #1F3F5A 20px Business Banner Card */
+.biz-banner {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border-radius: 20px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.biz-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -12px rgba(31, 63, 90, 0.38);
+}
+
+.pg-lead-highlight {
+  background: linear-gradient(transparent 62%, #D3E6F2 62%);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+/* Pill Buttons (9999px) */
+.btn-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: var(--navy);
+  color: #FFFFFF;
+  border: 1.5px solid var(--navy);
+  border-radius: 9999px;
+  padding: 13px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pill-primary:hover {
+  background-color: var(--deep);
+  border-color: var(--deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(31, 63, 90, 0.42);
+}
+
+.btn-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: #FFFFFF;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: 9999px;
+  padding: 13px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pill-secondary:hover {
+  background-color: var(--navy);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.btn-pill-inverse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: #FFFFFF;
+  color: var(--navy);
+  border: 1.5px solid #FFFFFF;
+  border-radius: 9999px;
+  padding: 13px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-pill-inverse:hover {
+  background-color: var(--bg-ice);
+  border-color: var(--bg-ice);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28);
+}
+
+/* Hero Carousel Card & Scrim */
+.hero-card {
+  border-radius: 24px;
+  background-color: var(--navy);
+}
+
+.hero-scrim-navy {
+  background: linear-gradient(
+    to bottom,
+    rgba(31, 63, 90, 0.18) 0%,
+    rgba(31, 63, 90, 0.48) 46%,
+    rgba(31, 63, 90, 0.92) 100%
+  );
+  pointer-events: none !important;
+}
+
+.hero-slide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Official Horizontal-Rule Table (20px Rounded Wrapper) */
+.pg-table-wrap {
+  border-radius: 20px;
+  border: 1px solid var(--bg-ice-mid);
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pg-table tr {
+  border-bottom: 1px solid var(--rule);
+  background-color: #FFFFFF;
+}
+
+.pg-table tr:last-child {
+  border-bottom: none;
+}
+
+.pg-table th {
+  background-color: var(--bg-ice);
+  color: var(--navy);
+  font-weight: 700;
+  text-align: left;
+  padding: 18px 22px;
+  width: 31%;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.pg-table td {
+  background-color: #FFFFFF;
+  color: var(--ink);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.85;
+  vertical-align: top;
+}
+
+@media (max-width: 640px) {
+  .pg-table th,
+  .pg-table td {
+    display: block;
+    width: 100%;
+  }
+  .pg-table th {
+    padding: 14px 18px 8px;
+  }
+  .pg-table td {
+    padding: 10px 18px 16px;
+  }
+}
+
+/* Form Inputs (12px Rounded) */
+.pg-input {
+  width: 100%;
+  background-color: var(--bg-ice);
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pg-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(31, 63, 90, 0.12);
+}
+
+.pg-input::placeholder {
+  color: var(--mute);
+}
+
+/* Official Em-Dash Bullet List */
+.pg-dash-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.85;
+}
+
+.pg-dash-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Multi-Page SPA View Switching */
+.page-view {
+  display: none;
+}
+
+.page-view.is-active {
+  display: block;
+}
+
+/* Navigation Link States */
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--sub);
+  transition: color 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.header-nav-link:hover,
+.header-nav-link.is-current-page {
+  color: var(--navy);
+  background-color: var(--bg-ice);
+}
+
+.footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 4px 10px;
+  margin-left: -10px;
+  border-radius: 9999px;
+  color: var(--bg-ice-mid);
+  font-weight: 500;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footer-nav-link:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+}
+
+.footer-nav-link.is-current-page {
+  color: #FFFFFF;
+  font-weight: 700;
+  background-color: rgba(156, 196, 224, 0.18);
+}
+
+/* ==========================================================================
+   4. PENGUIN ANIMATION SYSTEM (ALL 5 MOTIONS)
+   ========================================================================== */
+
+/* --- 4A. Waddling & Belly-Sliding Penguin Keyframes --- */
+@keyframes penguinWaddleBody {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  25%      { transform: translateY(-2.5px) rotate(0deg); }
+  50%      { transform: translateY(0) rotate(6deg); }
+  75%      { transform: translateY(-2.5px) rotate(0deg); }
+}
+
+@keyframes penguinFootLeft {
+  0%, 100% { transform: translateY(-2px) translateX(1px) rotate(-10deg); }
+  50%      { transform: translateY(1px) translateX(-1px) rotate(6deg); }
+}
+
+@keyframes penguinFootRight {
+  0%, 100% { transform: translateY(1px) translateX(-1px) rotate(6deg); }
+  50%      { transform: translateY(-2px) translateX(1px) rotate(-10deg); }
+}
+
+@keyframes penguinFlipperSwing {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(10deg); }
+}
+
+@keyframes penguinJoyHop {
+  0%   { transform: translateY(0) scale(1); }
+  38%  { transform: translateY(-16px) scale(1.06, 0.96) rotate(-5deg); }
+  68%  { transform: translateY(-6px) scale(0.98, 1.03) rotate(4deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.waddle-rig .pg-body-group {
+  transform-origin: 50% 78%;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.waddle-rig .pg-foot-l,
+.waddle-rig .pg-foot-r {
+  transform-origin: center;
+}
+
+.waddle-rig .pg-wing {
+  transform-origin: 48% 48%;
+}
+
+.waddle-rig.is-waddling .pg-body-group {
+  animation: penguinWaddleBody 0.44s infinite ease-in-out;
+}
+
+.waddle-rig.is-waddling .pg-foot-l {
+  animation: penguinFootLeft 0.44s infinite ease-in-out;
+}
+
+.waddle-rig.is-waddling .pg-foot-r {
+  animation: penguinFootRight 0.44s infinite ease-in-out;
+}
+
+.waddle-rig.is-waddling .pg-wing {
+  animation: penguinFlipperSwing 0.44s infinite ease-in-out;
+}
+
+/* Fast Scroll Belly-Slide Pose */
+.waddle-rig.is-sliding .pg-body-group {
+  animation: none !important;
+  transform: translateY(5px) rotate(74deg) scale(0.96, 1.05) !important;
+}
+
+.waddle-rig.is-sliding .pg-slide-sparkles {
+  opacity: 1 !important;
+}
+
+.pg-slide-sparkles {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+/* Cute Jump without any speech bubble */
+.waddle-rig.is-hopping {
+  animation: penguinJoyHop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- 4B. Swimming Penguin & Paired Bidirectional Pods (Fix #3) --- */
+@keyframes swimGlideBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.6deg); }
+  50%      { transform: translateY(-4.5px) rotate(2deg); }
+}
+
+@keyframes swimFlipperStroke {
+  0%, 100% { transform: rotate(-16deg) scaleY(1); }
+  50%      { transform: rotate(22deg) scaleY(0.86); }
+}
+
+@keyframes swimBubbleFloat {
+  0%   { transform: translate(0, 0) scale(0.7); opacity: 0.85; }
+  100% { transform: translate(-22px, -10px) scale(1.25); opacity: 0; }
+}
+
+.swim-penguin-anim {
+  animation: swimGlideBob 2.4s infinite ease-in-out;
+}
+
+.swim-penguin-anim .swim-flipper {
+  transform-origin: 58px 34px;
+  animation: swimFlipperStroke 0.62s infinite ease-in-out;
+}
+
+.swim-bubble-1 { animation: swimBubbleFloat 1.2s infinite ease-out; }
+.swim-bubble-2 { animation: swimBubbleFloat 1.5s 0.35s infinite ease-out; }
+.swim-bubble-3 { animation: swimBubbleFloat 1.3s 0.7s infinite ease-out; }
+
+/* Swimming penguin flutter kick (two round feet, alternating) */
+@keyframes swimFootKick {
+  0%, 100% { transform: rotate(-14deg); }
+  50%      { transform: rotate(14deg); }
+}
+.swim-foot-a,
+.swim-foot-b {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: swimFootKick 0.5s infinite ease-in-out;
+}
+.swim-foot-b {
+  animation-delay: -0.25s;
+}
+
+@keyframes ambientSwimPairLTR {
+  0%   { transform: translate3d(-220px, 6px, 0); opacity: 0; }
+  10%  { opacity: 0.24; }
+  90%  { opacity: 0.24; }
+  100% { transform: translate3d(calc(100vw + 180px), -10px, 0); opacity: 0; }
+}
+
+@keyframes ambientSwimPairRTL {
+  0%   { transform: translate3d(calc(100vw + 180px), -6px, 0); opacity: 0; }
+  10%  { opacity: 0.21; }
+  90%  { opacity: 0.21; }
+  100% { transform: translate3d(-220px, 10px, 0); opacity: 0; }
+}
+
+.ambient-pair-ltr {
+  position: absolute;
+  left: 0;
+  top: 18%;
+  width: 186px;
+  height: 68px;
+  pointer-events: none !important;
+  z-index: 1;
+  animation: ambientSwimPairLTR 23s linear infinite;
+}
+
+.ambient-pair-rtl {
+  position: absolute;
+  left: 0;
+  top: 62%;
+  width: 172px;
+  height: 62px;
+  pointer-events: none !important;
+  z-index: 1;
+  animation: ambientSwimPairRTL 27s linear infinite;
+  animation-delay: -12s;
+}
+
+.ambient-pair-rtl-inner {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+/* --- 4C. Opening Splash Loader (#penguin-loader) --- */
+#penguin-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.62s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.52s ease;
+}
+
+#penguin-loader.is-lifting {
+  transform: translateY(-103%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes loaderHopFinish {
+  0%   { transform: translate(-50%, 0) scale(1); }
+  45%  { transform: translate(-50%, -20px) rotate(12deg) scale(1.08); }
+  100% { transform: translate(-50%, -4px) rotate(0deg) scale(1); }
+}
+
+#loader-penguin-wrap.is-hop-done {
+  animation: loaderHopFinish 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.footprint-dot {
+  width: 5px;
+  height: 3.5px;
+  border-radius: 9999px;
+  background-color: var(--navy-kicker);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footprint-dot.is-stepped {
+  opacity: 0.75;
+  transform: scale(1);
+}
+
+/* --- 4D. Page Transition Oceanic Curtain (#page-transition-overlay — 1.80s) --- */
+#page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none !important;
+  overflow: hidden;
+  display: none;
+}
+
+#page-transition-overlay.is-running {
+  display: block;
+}
+
+@keyframes oceanCurtainSweep {
+  0%   { transform: translate3d(-118%, 0, 0); }
+  38%  { transform: translate3d(0%, 0, 0); }
+  62%  { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(118%, 0, 0); }
+}
+
+@keyframes transitionPodSwimAcross {
+  0%   { transform: translate3d(-140px, 6px, 0); }
+  50%  { transform: translate3d(0px, -4px, 0); }
+  100% { transform: translate3d(150px, 4px, 0); }
+}
+
+#page-transition-wave {
+  position: absolute;
+  inset: 0;
+  left: -12%;
+  right: -12%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #2E5A7D 0%, #1F3F5A 18%, #1F3F5A 82%, #2E5A7D 100%);
+  border-radius: 48px;
+  box-shadow: 0 0 60px rgba(20, 20, 20, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#page-transition-overlay.is-running #page-transition-wave {
+  animation: oceanCurtainSweep 1.80s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+
+#page-transition-overlay.is-running #transition-pod-track {
+  animation: transitionPodSwimAcross 1.80s ease-in-out forwards;
+}
+
+/* --- 4E. Scroll Reveal System --- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1), transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.reveal-delay-1 { transition-delay: 85ms; }
+.reveal-delay-2 { transition-delay: 170ms; }
+
+/* --- 4F. Clean Waddling Penguin Shore Parade Above Footer (Fix #2: Zero Speech Bubbles, Zero Clipping) --- */
+.shore-parade-stage {
+  position: relative;
+  height: 64px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@keyframes shoreParadeWalk {
+  0%   { transform: translate3d(-140px, 0, 0); }
+  100% { transform: translate3d(calc(100vw + 140px), 0, 0); }
+}
+
+.shore-parade-flock {
+  animation: shoreParadeWalk 28s linear infinite;
+}
+
+.shore-parade-flock:hover {
+  animation-play-state: paused;
+}
+
+.shore-penguin-item {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0 3px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* --- 4G. Swim-to-Top Floating Button --- */
+#swim-top-btn {
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.28s ease;
+}
+
+@keyframes swimDartUp {
+  0%   { transform: translateY(0) scale(1); }
+  45%  { transform: translateY(-14px) scale(0.94, 1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+#swim-top-btn.is-darting svg {
+  animation: swimDartUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.scroll-arrow-anim {
+  animation: gentleBounce 2s infinite ease-in-out;
+}
+
+/* --- Multi-page additions (2026-12-15 page split) --- */
+html.pg-skip-opening #penguin-loader { display: none; }
+html.pg-arriving #page-transition-overlay { display: block; }
+#page-transition-overlay.is-covering,
+#page-transition-overlay.is-revealing { display: block; }
+@keyframes oceanCurtainIn {
+  0%   { transform: translate3d(-118%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
+}
+@keyframes oceanCurtainOut {
+  0%, 20% { transform: translate3d(0%, 0, 0); }
+  100%    { transform: translate3d(118%, 0, 0); }
+}
+@keyframes transitionPodIn {
+  0%   { transform: translate3d(-140px, 6px, 0); }
+  100% { transform: translate3d(0px, -4px, 0); }
+}
+@keyframes transitionPodOut {
+  0%   { transform: translate3d(0px, -4px, 0); }
+  100% { transform: translate3d(150px, 4px, 0); }
+}
+#page-transition-overlay.is-covering #page-transition-wave {
+  animation: oceanCurtainIn 0.70s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+#page-transition-overlay.is-covering #transition-pod-track {
+  animation: transitionPodIn 0.70s ease-in-out forwards;
+}
+#page-transition-overlay.is-revealing #page-transition-wave {
+  animation: oceanCurtainOut 0.90s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+#page-transition-overlay.is-revealing #transition-pod-track {
+  animation: transitionPodOut 0.90s ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

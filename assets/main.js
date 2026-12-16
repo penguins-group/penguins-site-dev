@@ -548,6 +548,88 @@
   });
 
   /* ----------------------------------------------------------------------
+     9. CONTACT FORM (home only): check inputs, send via Web3Forms, show result
+     ---------------------------------------------------------------------- */
+  const inquiryForm = document.getElementById('inquiry-form');
+  if (inquiryForm) {
+    const inquiryThanks = document.getElementById('inquiry-thanks');
+    const inquiryThanksDetail = document.getElementById('inquiry-thanks-detail');
+    const inquirySubmitBtn = document.getElementById('inquiry-submit-btn');
+    const inquirySendError = document.getElementById('inquiry-send-error');
+    const pgToast = document.getElementById('pg-toast');
+
+    function showToast() {
+      if (!pgToast) return;
+      pgToast.classList.remove('opacity-0', '-translate-y-3');
+      setTimeout(function () {
+        pgToast.classList.add('opacity-0', '-translate-y-3');
+      }, 3800);
+    }
+
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('your-name');
+      const emailInput = document.getElementById('your-email');
+      const telInput = document.getElementById('your-tel');
+      const typeInput = document.getElementById('your-type');
+
+      let valid = true;
+      let firstBad = null;
+      function setFieldState(el, isOk) {
+        const err = el.parentElement.querySelector('.field-error');
+        if (err) err.classList.toggle('hidden', isOk);
+        el.setAttribute('aria-invalid', isOk ? 'false' : 'true');
+        if (!isOk) { valid = false; if (!firstBad) firstBad = el; }
+      }
+
+      setFieldState(nameInput, nameInput.value.trim().length > 0);
+      setFieldState(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
+      setFieldState(telInput, /[0-9０-９]/.test(telInput.value));
+      setFieldState(typeInput, typeInput.value !== '');
+
+      if (!valid) { firstBad.focus(); return; }
+
+      inquirySendError.classList.add('hidden');
+      inquirySubmitBtn.disabled = true;
+      inquirySubmitBtn.textContent = '送信しています…';
+
+      const data = Object.fromEntries(new FormData(inquiryForm));
+      data.replyto = emailInput.value.trim();
+
+      fetch(inquiryForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+        .then(function (r) {
+          if (!r.ok || !r.json.success) throw new Error('send failed');
+          inquiryThanksDetail.textContent =
+            nameInput.value.trim() + ' 様、お問い合わせありがとうございます。ご入力いただいたメールアドレスまたはお電話番号へ、担当者より折り返しご連絡いたします。';
+          inquiryForm.classList.add('hidden');
+          inquiryThanks.classList.remove('hidden');
+          inquiryThanks.focus({ preventScroll: true });
+          inquiryThanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast();
+        })
+        .catch(function () {
+          inquirySendError.classList.remove('hidden');
+        })
+        .finally(function () {
+          inquirySubmitBtn.disabled = false;
+          inquirySubmitBtn.textContent = '上記の内容で送信する';
+        });
+    });
+
+    document.getElementById('inquiry-reset-btn').addEventListener('click', function () {
+      inquiryForm.reset();
+      inquiryForm.querySelectorAll('.field-error').forEach(function (el) { el.classList.add('hidden'); });
+      inquiryThanks.classList.add('hidden');
+      inquiryForm.classList.remove('hidden');
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      10. COOKIE CONSENT BANNER
      ---------------------------------------------------------------------- */
   const cookieBanner = document.getElementById('cookie-banner');

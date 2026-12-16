@@ -1258,19 +1258,91 @@
               メールでのお問い合わせ
             </h3>
 
-            <!-- Google Form Embed (responsive: full width, fixed height with internal scroll) -->
-            <div class="rounded-[20px] border border-pg-card bg-white overflow-hidden shadow-sm">
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSf-0xfssZ9mfkaEzgMKdl_T-yHkMh16OWc1RhV0SKClKmgomg/viewform?embedded=true"
-                title="お問い合わせフォーム（Googleフォーム）"
-                class="block w-full h-[1300px] sm:h-[1150px] border-0"
-                loading="lazy"
-              >読み込んでいます…</iframe>
+            <!-- Inquiry Form (sent by Web3Forms to the company mailbox) -->
+            <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="185b1db5-7c85-4922-92a6-d91ab46667de">
+              <input type="hidden" name="subject" value="【ペンギンズHP】お問い合わせが届きました">
+              <input type="hidden" name="from_name" value="ペンギンズHP お問い合わせフォーム">
+              <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+              <div class="pg-table-wrap">
+                <table class="pg-table">
+                  <tbody>
+                    <tr>
+                      <th>
+                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
+                        <label for="your-name" class="align-middle">お名前</label>
+                      </th>
+                      <td>
+                        <input id="your-name" name="お名前" type="text" maxlength="400" required autocomplete="name" class="pg-input" placeholder="山田 太郎">
+                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※お名前を入力してください。</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>
+                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
+                        <label for="your-email" class="align-middle">メールアドレス</label>
+                      </th>
+                      <td>
+                        <input id="your-email" name="email" type="email" maxlength="400" required autocomplete="email" class="pg-input" placeholder="example@mail.com">
+                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※有効なメールアドレスを入力してください。</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>
+                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
+                        <label for="your-tel" class="align-middle">電話番号</label>
+                      </th>
+                      <td>
+                        <input id="your-tel" name="電話番号" type="tel" maxlength="400" required autocomplete="tel" class="pg-input" placeholder="090-0000-0000">
+                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※電話番号を入力してください。</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>
+                        <span class="inline-block rounded-full bg-pg-navy text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">必須</span>
+                        <label for="your-type" class="align-middle">お問い合わせの種類</label>
+                      </th>
+                      <td>
+                        <select id="your-type" name="お問い合わせの種類" required class="pg-input pg-select">
+                          <option value="" selected disabled>選択してください</option>
+                          <option value="インターン応募">インターン応募</option>
+                          <option value="事業のご相談">事業のご相談</option>
+                          <option value="その他">その他</option>
+                        </select>
+                        <p class="field-error hidden text-xs font-bold text-pg-navy mt-1.5">※お問い合わせの種類を選んでください。</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th>
+                        <span class="inline-block rounded-full bg-pg-mid text-white text-[11px] font-bold px-2.5 py-0.5 mr-2 align-middle">任意</span>
+                        <label for="your-message" class="align-middle">お問い合わせ内容</label>
+                      </th>
+                      <td>
+                        <textarea id="your-message" name="お問い合わせ内容" rows="5" maxlength="2000" class="pg-input" placeholder="事業に関するご相談や、インターン応募・カジュアル面談のご希望などをご記入ください。"></textarea>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mt-9 text-center">
+                <button id="inquiry-submit-btn" type="submit" class="btn-pill-primary w-full sm:w-[340px] py-4 text-base">
+                  上記の内容で送信する
+                </button>
+                <p id="inquiry-send-error" class="hidden text-xs font-bold text-pg-navy mt-4 leading-relaxed">
+                  送信できませんでした。時間をおいてもう一度お試しいただくか、お電話（090-1279-1907）でお問い合わせください。
+                </p>
+              </div>
+            </form>
+
+            <div id="inquiry-thanks" class="hidden bg-pg-ice rounded-[20px] border border-pg-card p-8 sm:p-10 text-center space-y-4" tabindex="-1">
+              <span class="inline-flex items-center rounded-full bg-pg-navy text-white px-3.5 py-1 text-xs font-bold">送信完了</span>
+              <h4 class="text-xl font-bold text-pg-ink">お問い合わせを受け付けました</h4>
+              <p id="inquiry-thanks-detail" class="text-sm text-pg-sub leading-relaxed max-w-lg mx-auto"></p>
+              <div class="pt-2">
+                <button id="inquiry-reset-btn" type="button" class="btn-pill-secondary">フォームへ戻る</button>
+              </div>
             </div>
-            <p class="text-[11px] text-pg-mute text-center mt-4 leading-relaxed">
-              フォームが表示されない場合は
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-0xfssZ9mfkaEzgMKdl_T-yHkMh16OWc1RhV0SKClKmgomg/viewform" target="_blank" rel="noopener noreferrer" class="underline hover:text-pg-navy">こちらから新しいタブで開いてください</a>。
-            </p>
           </div>
         </div>
       </section>

@@ -508,14 +508,14 @@
      ---------------------------------------------------------------------- */
   const searchIndex = [
     { title: 'ホーム — 同世代を、本気でぶっちぎれ。', page: 'home', keywords: 'ホーム トップ ぶっちぎれ 関西圏 成長 3年後 変わりたい 始めどき ペンギンズの現在 稼働メンバー 10名 4事業' },
-    { title: '会社情報 — 株式会社ペンギンズ 会社概要', page: 'company', keywords: '会社情報 会社概要 ペンギンズ 10名 関西圏' },
-    { title: '価値観 — 成長は、待っていても始まらない。', page: 'mindset', keywords: '価値観 マインド 本気 実力 基準 環境を変えろ' },
-    { title: '働く環境 — 年齢は関係ない。やるやつが、前に出る。', page: 'workstyle', keywords: '働く環境 未経験 チャンス 空気 仲間' },
+    { title: '会社情報 — 私たちの想いと、会社概要', page: 'company', keywords: '会社情報 会社概要 ペンギンズ 10名 関西圏 代表メッセージ 代表 設立 所在地 東大阪' },
+    { title: '価値観 — 「若さ」という武器を、確かな実力に変える場所。', page: 'mindset', keywords: '価値観 マインド 実力 基準 ミッション ビジョン バリュー コンセプト 若さ ファーストペンギン 誠実 行動指針' },
+    { title: '働く環境 — 年齢は関係ない。挑んだ分だけ、任される。', page: 'workstyle', keywords: '働く環境 未経験 チャンス 空気 仲間' },
     { title: '事業内容 — 通信インフラ事業', page: 'business', target: 'telecom-infrastructure', keywords: '事業内容 通信 インフラ 光回線 モバイル回線 インターネット プラン' },
     { title: '事業内容 — 再生可能エネルギー事業', page: 'business', target: 'renewable-energy', keywords: '事業内容 再生可能エネルギー 太陽光発電 蓄電池 電気代 災害 停電' },
     { title: '事業内容 — エネルギーコンサルティング事業', page: 'business', target: 'energy-consulting', keywords: '事業内容 エネルギー コンサルティング 電力 ガス 見直し コスト' },
     { title: '事業内容 — 人材事業', page: 'business', target: 'human-resources', keywords: '事業内容 人材 若手 キャリア 企業 実践機会' },
-    { title: 'インターン募集 — まずは、ここから。', page: 'internship', keywords: 'インターン 募集 学生 バイト 休学 土日 応募 募集要項 10名' },
+    { title: 'インターン募集 — ただ時間を使うだけのバイトじゃない。', page: 'internship', keywords: 'インターン 募集 学生 バイト 休学 土日 応募 募集要項 10名 エントリー 先輩 振り返り' },
     { title: 'お問い合わせ — 電話・メールフォーム', page: 'home', target: 'contact', keywords: 'お問い合わせ 連絡 電話 メール 応募 相談 090-1279-1907' }
   ];
 

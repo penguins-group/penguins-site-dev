@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お探しのページが見つかりません | 株式会社ペンギンズ</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F3F5A">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 4 148 148'%3E%3Crect x='-14' y='4' width='148' height='148' rx='30' fill='%23FFFFFF'/%3E%3Cpath fill='%23141414' d='M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z'/%3E %3Ccircle cx='72.2' cy='22.2' r='2.1' fill='%23FFFFFF'/%3E %3Cpath fill='%23141414' d='M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z'/%3E %3Cpath fill='%23141414' d='M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z'/%3E %3Cpath fill='%23141414' d='M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z'/%3E %3Cpath fill='%23141414' d='M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z'/%3E %3Cpath fill='%23141414' d='M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- どんな住所で開かれても表示できるよう、デザインはすべてこの1枚の中に書く（assets/ は読み込まない） -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #FFFFFF; color: #141414; font-family: 'Noto Sans JP', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; }
+    a:focus-visible { outline: 3px solid #6E9EC2; outline-offset: 3px; }
+    header { width: 100%; max-width: 1280px; margin: 0 auto; padding: 12px 16px; }
+    header a { display: inline-block; }
+    header svg { display: block; height: 44px; width: auto; }
+    main { flex: 1; display: flex; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px 16px; }
+    .hero { position: relative; overflow: hidden; flex: 1; display: flex; align-items: center; background: #1F3F5A; color: #FFFFFF; border-radius: 24px; padding: 48px 28px 150px; }
+    .ridge { position: absolute; right: 0; bottom: 0; }
+    .back { width: 78%; height: 150px; color: #2C5372; }
+    .front { width: 56%; height: 104px; color: #3A6A8E; }
+    .body { position: relative; z-index: 1; }
+    .mark { display: block; width: 72px; height: auto; margin: 0 0 20px -14px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #9CC4E0; margin-bottom: 10px; }
+    h1 { font-size: 26px; font-weight: 700; line-height: 1.5; }
+    .rule { width: 44px; height: 3.5px; border-radius: 99px; background: #9CC4E0; margin: 18px 0; }
+    .lead { font-size: 14px; line-height: 2; color: #D3E6F2; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; border: 1.5px solid #FFFFFF; border-radius: 99px; padding: 13px 30px; font-size: 14px; font-weight: 700; letter-spacing: .03em; color: #FFFFFF; background: #1F3F5A; transition: background-color .22s, color .22s; }
+    .btn.main, .btn:hover { background: #FFFFFF; color: #1F3F5A; }
+    .btn.main:hover { background: #D3E6F2; }
+    footer { width: 100%; max-width: 1280px; margin: 0 auto; padding: 4px 20px 20px; font-size: 12px; font-weight: 500; color: #55606B; }
+    @media (min-width: 640px) {
+      header { padding: 12px 24px; } main { padding: 0 24px 20px; } footer { padding: 0 28px 24px; }
+      .hero { padding: 64px 64px 110px; } .mark { width: 92px; margin-left: -18px; }
+      .back { width: 52%; height: 230px; } .front { width: 37%; height: 160px; }
+      h1 { font-size: 40px; } .lead { font-size: 16px; } .sp { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" data-home aria-label="株式会社ペンギンズ ホームへ戻る">
+      <svg viewBox="0 0 232 54" aria-hidden="true">
+        <svg x="2" y="2" width="40" height="49" viewBox="0 0 120 148">
+      <path fill="#141414" d="M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z"/>
+      <circle cx="72.2" cy="22.2" r="2.1" fill="#FFFFFF"/>
+      <path fill="#141414" d="M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z"/>
+      <path fill="#141414" d="M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z"/>
+      <path fill="#141414" d="M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z"/>
+      <path fill="#141414" d="M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z"/>
+      <path fill="#141414" d="M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z"/>
+        </svg>
+        <text x="50" y="36" fill="#141414" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="2.2">PENGUINS</text>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="ridge back" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 8,62 15,74 27,30 36,52 47,8 55,34 63,22 74,50 84,12 93,40 100,28 100,100" fill="currentColor"/></svg>
+      <svg class="ridge front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 10,66 19,80 33,36 43,58 56,20 66,48 78,30 90,60 100,42 100,100" fill="currentColor"/></svg>
+      <div class="body">
+        <svg class="mark" viewBox="0 0 120 148" aria-hidden="true">
+      <path fill="#FFFFFF" d="M43,47 C46,31 53.5,17 65,15 C71.5,14 76.2,16.8 79.8,19 L93.2,22.2 C95,22.6 95,24.2 93.3,25 L80.5,29.8 C76.5,32.6 74.8,38.4 75.2,44.8 C67.8,38 53.5,38.4 43,47 Z"/>
+      <circle cx="72.2" cy="22.2" r="2.1" fill="#1F3F5A"/>
+      <path fill="#FFFFFF" d="M42.2,48.8 C31,71 25.4,96 27.2,117 C27.5,119.8 29.6,121 30.7,118.2 C33.5,102 37,76 44.3,50.2 Z"/>
+      <path fill="#FFFFFF" d="M75.8,46.6 C85.6,69.8 92,98 93,125 C93.1,127.4 91.1,127.8 90.2,124.8 C86,100.8 81.5,74 74.2,48.2 Z"/>
+      <path fill="#FFFFFF" d="M39.5,142.5 L55.2,142.5 C56,140.1 54.2,138.3 52.8,138 L53.4,132.4 L48.6,133.8 L45.8,132.8 L44.4,138 C41.6,138.6 39.5,140.4 39.5,142.5 Z"/>
+      <path fill="#FFFFFF" d="M56.6,131.4 L67.4,131.4 C67.8,135.6 65.6,139.8 62,140.8 C58.4,139.8 56.2,135.6 56.6,131.4 Z"/>
+      <path fill="#FFFFFF" d="M68.8,142.5 L84.5,142.5 C84.5,140.4 82.4,138.6 79.6,138 L78.2,132.8 L75.4,133.8 L70.6,132.4 L71.2,138 C69.8,138.3 68,140.1 68.8,142.5 Z"/>
+        </svg>
+        <p class="kicker">404 NOT FOUND</p>
+        <h1>お探しのページが<br class="sp">見つかりません。</h1>
+        <div class="rule"></div>
+        <p class="lead">ページが移動したか、<br class="sp">なくなった可能性があります。</p>
+        <div class="btns">
+          <a class="btn main" href="/" data-home>ホームへ戻る</a>
+          <a class="btn" href="/#contact" data-home="#contact">お問い合わせへ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 株式会社ペンギンズ</footer>
+
+  <script>
+    /* 練習場など github.io の住所では、サイトの入口が「/置き場の名前/」になる。正式な住所では「/」のまま */
+    (function () {
+      if (!/\.github\.io$/.test(location.hostname)) return;
+      var root = '/' + location.pathname.split('/')[1] + '/';
+      document.querySelectorAll('[data-home]').forEach(function (a) { a.href = root + a.getAttribute('data-home'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1168,7 +1168,11 @@
                 </table>
               </div>
 
-              <div class="mt-9 text-center">
+              <p class="mt-8 text-xs sm:text-sm text-pg-sub leading-[1.9] font-medium text-left sm:text-center">
+                お預かりした情報は、お問い合わせへの回答と、面談・選考のご連絡に使います。<br class="hidden sm:inline">くわしくは<a href="privacy/" target="_blank" rel="noopener" class="font-bold text-pg-navy underline hover:text-pg-deep">個人情報の取り扱いについて</a>をご覧ください。
+              </p>
+
+              <div class="mt-6 text-center">
                 <button id="inquiry-submit-btn" type="submit" class="btn-pill-primary w-full sm:w-[340px] py-4 text-base">
                   上記の内容で送信する
                 </button>
@@ -1311,8 +1315,11 @@
       </div>
 
       <div class="pt-6 border-t border-pg-navyRule flex items-center justify-between gap-4 text-xs text-pg-navyNote font-medium">
-        <p>&copy; 株式会社ペンギンズ</p>
-        <span id="footer-page-indicator" class="tracking-widest font-bold">01 / 06</span>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p>&copy; 株式会社ペンギンズ</p>
+          <a href="privacy/" data-nav-page="privacy" class="underline hover:text-white transition-colors">個人情報の取り扱いについて</a>
+        </div>
+        <span id="footer-page-indicator" class="shrink-0 whitespace-nowrap tracking-widest font-bold">01 / 06</span>
       </div>
     </div>
   </footer>

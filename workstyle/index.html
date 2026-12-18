@@ -648,7 +648,7 @@
   <!-- ========================================================================
        COMMON ROUNDED #1F3F5A FOOTER (ALL 9 LINKS USE data-nav-page)
        ======================================================================== -->
-  <footer id="site-footer" class="bg-pg-navy text-white rounded-t-[24px] pt-16 pb-28 sm:pb-24 px-4 sm:px-6 lg:px-8">
+  <footer id="site-footer" class="bg-pg-navy text-white rounded-t-[24px] pt-16 pb-12 px-4 sm:px-6 lg:px-8">
     <div class="ambient-pair-ltr decor-no-pointer" aria-hidden="true">
       <svg class="w-full h-full swim-penguin-anim"><use href="#swimming-penguin-pair"></use></svg>
     </div>
@@ -728,7 +728,7 @@
     type="button"
     aria-label="泳いでページトップへ戻る"
     title="トップへ戻る"
-    class="fixed right-6 bottom-24 z-30 w-12 h-12 rounded-full bg-pg-navy hover:bg-pg-deep text-white border border-white/25 shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none cursor-pointer group"
+    class="fixed right-6 bottom-6 z-30 w-12 h-12 rounded-full bg-pg-navy hover:bg-pg-deep text-white border border-white/25 shadow-xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none cursor-pointer group"
   >
     <svg class="w-7 h-8 transition-transform duration-200 group-hover:-translate-y-0.5 decor-no-pointer" aria-hidden="true">
       <use href="#swimming-penguin-up"></use>
@@ -750,56 +750,6 @@
       <p class="text-pg-card mt-0.5">担当者より折り返しご連絡いたします。</p>
     </div>
   </div>
-
-  <!-- ========================================================================
-       FLOATING COOKIE CONSENT BANNER (20px Rounded, Dismissible)
-       ======================================================================== -->
-  <aside
-    id="cookie-banner"
-    aria-label="クッキー利用に関する同意"
-    class="fixed bottom-4 left-4 right-4 z-40 max-w-5xl mx-auto bg-white/95 backdrop-blur-md rounded-[20px] border border-pg-card shadow-xl p-4 sm:p-5 transition-all duration-300"
-  >
-    <button
-      id="cookie-close-btn"
-      type="button"
-      aria-label="バナーを閉じる"
-      class="absolute top-3 right-3 w-8 h-8 rounded-full bg-pg-ice hover:bg-pg-card text-pg-navy flex items-center justify-center transition-colors cursor-pointer"
-    >
-      <svg class="w-4 h-4 decor-no-pointer" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/>
-      </svg>
-    </button>
-
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pr-8">
-      <div class="text-xs sm:text-[13px] text-pg-sub leading-[1.75]">
-        <p>
-          当サイトでは、利便性の向上およびアクセス状況の把握のためにクッキー（Cookie）を使用しています。
-          <button id="cookie-detail-toggle" type="button" class="font-bold text-pg-navy underline hover:text-pg-deep ml-1 cursor-pointer">
-            設定の詳細を見る
-          </button>
-        </p>
-        <div id="cookie-settings-panel" class="hidden mt-3 pt-3 border-t border-pg-rule flex flex-wrap gap-4 text-xs text-pg-ink">
-          <label class="inline-flex items-center gap-2">
-            <input type="checkbox" checked disabled class="accent-[#1F3F5A]">
-            <span>必須クッキー（常時有効）</span>
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked class="accent-[#1F3F5A]">
-            <span>アクセス解析クッキー（Google Analytics）</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button id="cookie-config-btn" type="button" class="btn-pill-secondary py-2 px-5 text-xs">
-          設定する
-        </button>
-        <button id="cookie-accept-btn" type="button" class="btn-pill-primary py-2 px-6 text-xs">
-          同意する
-        </button>
-      </div>
-    </div>
-  </aside>
 
   <!-- ========================================================================
        BULLETPROOF MULTI-PAGE ROUTER & PENGUIN ANIMATION ENGINE

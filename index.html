@@ -34,6 +34,7 @@
   <!-- Google Fonts: Noto Sans JP Only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 
@@ -508,6 +509,7 @@
             <!-- Slide 1 -->
             <article class="hero-slide is-active absolute inset-0" data-slide-index="0">
               <img
+                fetchpriority="high"
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80"
                 onerror="this.onerror=null;this.src='https://placehold.co/1600x900/1F3F5A/FFFFFF?text=PENGUINS';"
                 alt="挑戦する若手メンバー"
@@ -542,7 +544,7 @@
             <!-- Slide 2 -->
             <article class="hero-slide absolute inset-0" data-slide-index="1">
               <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2000&q=80"
+                data-src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2000&q=80"
                 onerror="this.onerror=null;this.src='https://placehold.co/1600x900/1F3F5A/FFFFFF?text=MINDSET';"
                 alt="環境を変えて前に出るチームミーティング"
                 class="w-full h-full object-cover"
@@ -575,7 +577,7 @@
             <!-- Slide 3 -->
             <article class="hero-slide absolute inset-0" data-slide-index="2">
               <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80"
+                data-src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80"
                 onerror="this.onerror=null;this.src='https://placehold.co/1600x900/1F3F5A/FFFFFF?text=BUSINESS';"
                 alt="通信インフラ・再生可能エネルギー・エネルギーコンサルティング・人材の4事業"
                 class="w-full h-full object-cover"
@@ -672,6 +674,7 @@
               <div class="layer-content">
                 <figure class="rounded-[16px] overflow-hidden aspect-[16/9] mb-6 border border-white/15 bg-pg-peakBackDark">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/1000x560/2C5372/FFFFFF?text=TELECOM+INFRASTRUCTURE';"
                     alt="通信インフラ事業"
@@ -717,6 +720,7 @@
               <div class="layer-content">
                 <figure class="rounded-[16px] overflow-hidden aspect-[16/9] mb-6 border border-white/15 bg-pg-peakBackDark">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/1000x560/2C5372/FFFFFF?text=RENEWABLE+ENERGY';"
                     alt="再生可能エネルギー事業"
@@ -762,6 +766,7 @@
               <div class="layer-content">
                 <figure class="rounded-[16px] overflow-hidden aspect-[16/9] mb-6 border border-white/15 bg-pg-peakBackDark">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/1000x560/2C5372/FFFFFF?text=ENERGY+CONSULTING';"
                     alt="エネルギーコンサルティング事業"
@@ -807,6 +812,7 @@
               <div class="layer-content">
                 <figure class="rounded-[16px] overflow-hidden aspect-[16/9] mb-6 border border-white/15 bg-pg-peakBackDark">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/1000x560/2C5372/FFFFFF?text=HUMAN+RESOURCES';"
                     alt="人材事業"
@@ -959,6 +965,7 @@
               <div class="lg:col-span-5">
                 <figure class="rounded-[20px] overflow-hidden aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/5] bg-white shadow-xs">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/800x1000/D3E6F2/1F3F5A?text=WORK+STYLE';"
                     alt="互いに引き上げ合う職場の空気感"
@@ -1051,6 +1058,7 @@
               <div class="lg:col-span-5">
                 <figure class="rounded-[20px] overflow-hidden aspect-[16/11] border border-white/15 shadow-lg">
                   <img
+                    loading="lazy"
                     src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/1000x680/2C5372/FFFFFF?text=INTERNSHIP';"
                     alt="実践に挑む長期インターンシップ"

@@ -456,8 +456,19 @@
   let currentSlide = 0;
   let slideTimer = null;
 
+  /* スライド2・3の写真（data-src）は、最初の画面の読み込みが終わってから、または表示する直前に読み込む */
+  function loadSlidePhoto(slide) {
+    const img = slide && slide.querySelector('img[data-src]');
+    if (!img) return;
+    img.src = img.getAttribute('data-src');
+    img.removeAttribute('data-src');
+  }
+  if (document.readyState === 'complete') slides.forEach(loadSlidePhoto);
+  else window.addEventListener('load', function () { slides.forEach(loadSlidePhoto); });
+
   function setHeroSlide(index) {
     currentSlide = (index + slides.length) % slides.length;
+    loadSlidePhoto(slides[currentSlide]);
     slides.forEach(function (slide, i) {
       slide.classList.toggle('is-active', i === currentSlide);
     });

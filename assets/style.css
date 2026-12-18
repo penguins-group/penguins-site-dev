@@ -339,13 +339,16 @@ h1, h2, h3 {
 
 .hero-slide {
   opacity: 0;
+  visibility: hidden; /* 隠れているスライドのボタンに、キーボード操作で止まらないようにする */
   pointer-events: none;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.65s ease, visibility 0s linear 0.65s;
 }
 
 .hero-slide.is-active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.65s ease, visibility 0s;
 }
 
 /* Official Horizontal-Rule Table (20px Rounded Wrapper) */

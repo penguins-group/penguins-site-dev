@@ -3,6 +3,8 @@
 !.gitignore
 !CHANGELOG.md
 !ogp.png
+!favicon.ico
+!apple-touch-icon.png
 !index.html
 !penguins_website_index.html
 !/assets/

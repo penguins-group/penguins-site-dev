@@ -608,6 +608,8 @@
 
       const data = Object.fromEntries(new FormData(inquiryForm));
       data.replyto = emailInput.value.trim();
+      /* 件名に種類と名前を入れる（件名が同じだと、Gmailで別の人のお問い合わせが1つにまとまるため） */
+      data.subject = '【ペンギンズHP】' + data['お問い合わせの種類'] + '：' + nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40) + ' 様';
 
       fetch(inquiryForm.action, {
         method: 'POST',

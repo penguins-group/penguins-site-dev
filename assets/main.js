@@ -515,7 +515,7 @@
     { title: '事業内容 — 再生可能エネルギー事業', page: 'business', target: 'renewable-energy', keywords: '事業内容 再生可能エネルギー 太陽光発電 蓄電池 電気代 災害 停電' },
     { title: '事業内容 — エネルギーコンサルティング事業', page: 'business', target: 'energy-consulting', keywords: '事業内容 エネルギー コンサルティング 電力 ガス 見直し コスト' },
     { title: '事業内容 — 人材事業', page: 'business', target: 'human-resources', keywords: '事業内容 人材 若手 キャリア 企業 実践機会' },
-    { title: 'インターン募集 — ただ時間を使うだけのバイトじゃない。', page: 'internship', keywords: 'インターン 募集 学生 バイト 休学 土日 応募 募集要項 10名 ぶっちぎれ エントリー 先輩 振り返り' },
+    { title: 'インターン募集 — ただ時間を使うだけのバイトじゃない。', page: 'internship', keywords: 'インターン 募集 学生 バイト 休学 土日 応募 募集要項 10名 ぶっちぎれ エントリー 先輩 よくある質問 未経験 両立 面談' },
     { title: 'お問い合わせ — 電話・メールフォーム', page: 'home', target: 'contact', keywords: 'お問い合わせ 連絡 電話 メール 応募 相談 090-1279-1907' }
   ];
 

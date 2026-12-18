@@ -511,7 +511,7 @@
     { title: 'ホーム — 人と未来に、選択肢を。', page: 'home', keywords: 'ホーム トップ ぶっちぎれ 関西圏 成長 3年後 変わりたい 始めどき ペンギンズの現在 稼働メンバー 10名 4事業' },
     { title: '会社情報 — 私たちの想いと、会社概要', page: 'company', keywords: '会社情報 会社概要 ペンギンズ 10名 関西圏 代表メッセージ 代表 設立 所在地 東大阪' },
     { title: '価値観 — 「若さ」という武器を、確かな実力に変える場所。', page: 'mindset', keywords: '価値観 マインド 実力 基準 ミッション ビジョン バリュー コンセプト 若さ ファーストペンギン 誠実 行動指針' },
-    { title: '働く環境 — 年齢は関係ない。挑んだ分だけ、任される。', page: 'workstyle', keywords: '働く環境 職場 未経験 抜擢 仲間 挑戦 働く場所 拠点 東大阪 関西' },
+    { title: '働く環境 — 年齢は関係ない。挑んだ分だけ、任される。', page: 'workstyle', keywords: '働く環境 職場 未経験 役割 仲間 挑戦 働く場所 拠点 東大阪 関西' },
     { title: '事業内容 — 通信インフラ事業', page: 'business', target: 'telecom-infrastructure', keywords: '事業内容 通信 インフラ 光回線 モバイル回線 インターネット プラン' },
     { title: '事業内容 — 再生可能エネルギー事業', page: 'business', target: 'renewable-energy', keywords: '事業内容 再生可能エネルギー 太陽光発電 蓄電池 電気代 災害 停電' },
     { title: '事業内容 — エネルギーコンサルティング事業', page: 'business', target: 'energy-consulting', keywords: '事業内容 エネルギー コンサルティング 電力 ガス 見直し コスト' },

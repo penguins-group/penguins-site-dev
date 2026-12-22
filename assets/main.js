@@ -526,7 +526,10 @@
 
   function restartHeroTimer() {
     if (slideTimer) clearInterval(slideTimer);
+    if (prefersReducedMotion) return; // 「動きを減らす」設定の人には、自動で切り替えない
     slideTimer = setInterval(function () {
+      /* キーボードでスライドの中を操作している間は止める */
+      if (heroStage && heroStage.querySelector(':focus-visible')) return;
       setHeroSlide(currentSlide + 1);
     }, 5500);
   }

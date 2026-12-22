@@ -579,12 +579,19 @@
     const pgToast = document.getElementById('pg-toast');
     const SEND_TIMEOUT = 20000; // 送信を待つ上限（ミリ秒）
     inquiryForm.noValidate = true; // 入力の確認はこのファイルで行う
+    document.getElementById('your-tel').removeAttribute('title');
 
     function showToast() {
       if (!pgToast) return;
+      /* 文は送信できたときだけ入れる（読み上げ機能が、送っていないのに読まないように） */
+      const toastTitle = document.getElementById('pg-toast-title');
+      const toastText = document.getElementById('pg-toast-text');
+      toastTitle.textContent = '送信が完了しました';
+      toastText.textContent = '担当者より折り返しご連絡いたします。';
       pgToast.classList.remove('opacity-0', '-translate-y-3');
       setTimeout(function () {
         pgToast.classList.add('opacity-0', '-translate-y-3');
+        setTimeout(function () { toastTitle.textContent = ''; toastText.textContent = ''; }, 400);
       }, 3800);
     }
 
@@ -636,7 +643,11 @@
         body: JSON.stringify(data)
       })
         .then(function (res) {
-          if (!res.ok) { refused = true; throw new Error('send failed'); }
+          if (!res.ok) {
+            /* 400番台は断られた。500番台や時間切れ（408）は、届いているかもしれない */
+            refused = res.status >= 400 && res.status < 500 && res.status !== 408;
+            throw new Error('send failed');
+          }
           return res.json();
         })
         .then(function (json) {

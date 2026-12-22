@@ -131,7 +131,21 @@
   const line2 = document.getElementById('burger-line-2');
   let isMenuOpen = false;
 
+  /* 開いている間は、Tabキーで動ける範囲をその中だけにする */
+  function keepFocusInside(box) {
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      const items = Array.from(box.querySelectorAll('a[href], button, input')).filter(function (el) { return el.offsetParent !== null; });
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   function setMenuOpen(state) {
+    const wasOpen = isMenuOpen;
+    const hadFocus = menuDrawer.contains(document.activeElement);
     isMenuOpen = Boolean(state);
     menuBtn.setAttribute('aria-expanded', String(isMenuOpen));
     menuDrawer.setAttribute('aria-hidden', String(!isMenuOpen));
@@ -141,11 +155,13 @@
       if (menuLabel) menuLabel.textContent = '閉じる';
       line1.style.transform = 'translateY(5px) rotate(45deg)';
       line2.style.transform = 'translateY(-5px) rotate(-45deg)';
+      closeMenuBtn.focus({ preventScroll: true });
     } else {
       menuDrawer.classList.add('hidden', 'pointer-events-none');
       if (menuLabel) menuLabel.textContent = 'メニュー';
       line1.style.transform = '';
       line2.style.transform = '';
+      if (wasOpen && hadFocus) menuBtn.focus({ preventScroll: true });
     }
   }
 
@@ -164,9 +180,14 @@
       searchModal.querySelector('.search-card').scrollTop = 0;
       setTimeout(function () { searchInput.focus(); }, 50);
     } else {
+      const hadFocus = searchModal.contains(document.activeElement);
       searchModal.classList.add('hidden', 'pointer-events-none');
+      if (hadFocus) document.getElementById('open-search-btn').focus({ preventScroll: true });
     }
   }
+
+  keepFocusInside(menuDrawer);
+  keepFocusInside(searchModal);
 
   document.getElementById('open-search-btn').addEventListener('click', function () { setSearchOpen(true); });
   document.getElementById('close-search-btn').addEventListener('click', function () { setSearchOpen(false); });

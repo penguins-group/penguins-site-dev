@@ -574,7 +574,10 @@
     const inquiryThanksDetail = document.getElementById('inquiry-thanks-detail');
     const inquirySubmitBtn = document.getElementById('inquiry-submit-btn');
     const inquirySendError = document.getElementById('inquiry-send-error');
+    const inquirySendUnknown = document.getElementById('inquiry-send-unknown');
     const pgToast = document.getElementById('pg-toast');
+    const SEND_TIMEOUT = 20000; // 送信を待つ上限（ミリ秒）
+    inquiryForm.noValidate = true; // 入力の確認はこのファイルで行う
 
     function showToast() {
       if (!pgToast) return;
@@ -602,12 +605,15 @@
 
       setFieldState(nameInput, nameInput.value.trim().length > 0);
       setFieldState(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
-      setFieldState(telInput, /[0-9０-９]/.test(telInput.value));
+      const telDigits = telInput.value.replace(/[^0-9０-９]/g, '').length;
+      setFieldState(telInput, telDigits >= 10 && telDigits <= 15);
       setFieldState(typeInput, typeInput.value !== '');
 
       if (!valid) { firstBad.focus(); return; }
 
       inquirySendError.classList.add('hidden');
+      inquirySendUnknown.classList.add('hidden');
+      if (navigator.onLine === false) { inquirySendError.classList.remove('hidden'); return; }
       inquirySubmitBtn.disabled = true;
       inquirySubmitBtn.textContent = '送信しています…';
 
@@ -616,14 +622,23 @@
       /* 件名に種類と名前を入れる（件名が同じだと、Gmailで別の人のお問い合わせが1つにまとまるため） */
       data.subject = '【ペンギンズHP】' + data['お問い合わせの種類'] + '：' + nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40) + ' 様';
 
+      /* はっきり断られたときだけ「送信できませんでした」。通信が切れた・遅すぎるときは、届いた可能性があると伝える */
+      let refused = false;
+      const stopper = new AbortController();
+      const stopTimer = setTimeout(function () { stopper.abort(); }, SEND_TIMEOUT);
+
       fetch(inquiryForm.action, {
         method: 'POST',
+        signal: stopper.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data)
       })
-        .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
-        .then(function (r) {
-          if (!r.ok || !r.json.success) throw new Error('send failed');
+        .then(function (res) {
+          if (!res.ok) { refused = true; throw new Error('send failed'); }
+          return res.json();
+        })
+        .then(function (json) {
+          if (!json.success) { refused = true; throw new Error('send failed'); }
           inquiryThanksDetail.textContent =
             nameInput.value.trim() + ' 様、お問い合わせありがとうございます。ご入力いただいたメールアドレスまたはお電話番号へ、担当者より折り返しご連絡いたします。';
           inquiryForm.classList.add('hidden');
@@ -633,9 +648,10 @@
           showToast();
         })
         .catch(function () {
-          inquirySendError.classList.remove('hidden');
+          (refused ? inquirySendError : inquirySendUnknown).classList.remove('hidden');
         })
         .finally(function () {
+          clearTimeout(stopTimer);
           inquirySubmitBtn.disabled = false;
           inquirySubmitBtn.textContent = '上記の内容で送信する';
         });

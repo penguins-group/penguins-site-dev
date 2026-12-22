@@ -225,6 +225,15 @@
   const transitionLabel = document.getElementById('transition-page-label');
   const footerPageIndicator = document.getElementById('footer-page-indicator');
   let isLeaving = false;
+  let leaveTimer = null;
+
+  /* 移動を途中でやめたときなど、元のページに残ったままなら波を片づけて、また移動できるようにする */
+  function cancelLeaving() {
+    clearTimeout(leaveTimer);
+    if (transitionOverlay) transitionOverlay.classList.remove('is-covering');
+    try { sessionStorage.removeItem('pg-wave'); } catch (err) { /* ignore */ }
+    isLeaving = false;
+  }
 
   document.querySelectorAll('.footer-nav-link, .header-nav-link').forEach(function (link) {
     const lp = link.getAttribute('data-nav-page');
@@ -269,6 +278,7 @@
   /* Coming back with the browser's Back button: never leave the wave on screen */
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && transitionOverlay) {
+      clearTimeout(leaveTimer);
       transitionOverlay.classList.remove('is-covering', 'is-revealing');
       document.documentElement.classList.remove('pg-arriving');
       isLeaving = false;
@@ -306,6 +316,7 @@
     if (isLeaving) return;
     isLeaving = true;
     const href = link.href;
+    leaveTimer = setTimeout(cancelLeaving, 8000);
 
     if (prefersReducedMotion || !transitionOverlay) {
       window.location.href = href;

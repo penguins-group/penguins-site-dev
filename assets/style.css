@@ -926,3 +926,14 @@ html.pg-arriving #page-transition-overlay { display: block; }
 @media (min-width: 640px) {
   .search-card { --search-top: 112px; --search-pad: 36px; }
 }
+
+/* --- とても小さいスマホ（幅374pxまで）：ヘッダーとスライドのボタンが切れないように詰める（HP-050） --- */
+@media (max-width: 374px) {
+  #hero-slide-counter { display: none; }
+}
+@media (max-width: 359px) {
+  .header-inner { gap: 6px; padding: 0 8px; }
+  .header-inner > div { gap: 5px; }
+  #header a[data-nav-page="home"] > svg { width: 112px; }
+  #open-menu-btn { padding-left: 11px; padding-right: 11px; }
+}

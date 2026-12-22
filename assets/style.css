@@ -788,7 +788,7 @@ h1, h2, h3 {
 }
 
 /* --- 4E. Scroll Reveal System --- */
-html.pg-js .reveal {
+:where(html.pg-js) .reveal { /* :where で強さを変えず、出る時間差（reveal-delay）をそのまま生かす */
   opacity: 0;
   transform: translate3d(0, 24px, 0);
   transition: opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1), transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);

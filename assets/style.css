@@ -788,7 +788,7 @@ h1, h2, h3 {
 }
 
 /* --- 4E. Scroll Reveal System --- */
-.reveal {
+html.pg-js .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
   transition: opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1), transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
@@ -857,6 +857,7 @@ h1, h2, h3 {
 }
 
 /* --- Multi-page additions (2026-12-15 page split) --- */
+html:not(.pg-js) #penguin-loader,
 html.pg-skip-opening #penguin-loader { display: none; }
 html.pg-arriving #page-transition-overlay { display: block; }
 #page-transition-overlay.is-covering,

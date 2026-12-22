@@ -107,6 +107,9 @@
     sessionStorage.setItem('pg-opened', '1');
   } catch (err) { /* storage unavailable: always play */ }
 
+  /* 読み込みが遅く、先に中身を見せたあとなら、オープニングは出さない */
+  if (!document.documentElement.classList.contains('pg-js')) skipOpening = true;
+
   if (skipOpening) {
     loaderDone = true;
     loaderEl.style.display = 'none';
@@ -274,7 +277,9 @@
   /* Opened with a #section in the address: scroll again once styles are ready */
   window.addEventListener('load', function () {
     if (!location.hash) return;
-    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; /* 壊れた住所は無視する */ }
+    const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
   });
 
@@ -643,4 +648,6 @@
       inquiryForm.classList.remove('hidden');
     });
   }
+
+  window.pgMainReady = true;
 })();

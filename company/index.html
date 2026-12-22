@@ -43,8 +43,19 @@
   <script>
     /* Decide before the first paint: skip the opening on later pages / keep the wave covering while arriving */
     (function () {
+      var d = document.documentElement;
+      /* pg-js がある間だけ、オープニングと「ふわっと出る」演出のために中身を隠す。
+         main.js が読めないときは1回だけ読み直し、それでもだめなら（または8秒たっても動かなければ）中身を見せる */
+      d.classList.add('pg-js');
+      function showPage() { d.classList.remove('pg-js', 'pg-arriving'); }
+      window.pgMainFailed = function (el) {
+        var again = document.createElement('script');
+        again.src = el.src + '?retry=1';
+        again.onerror = showPage;
+        document.body.appendChild(again);
+      };
+      setTimeout(function () { if (!window.pgMainReady) showPage(); }, 8000);
       try {
-        var d = document.documentElement;
         if (sessionStorage.getItem('pg-opened')) d.classList.add('pg-skip-opening');
         if (sessionStorage.getItem('pg-wave')) d.classList.add('pg-arriving');
       } catch (e) {}
@@ -803,6 +814,6 @@
        BULLETPROOF MULTI-PAGE ROUTER & PENGUIN ANIMATION ENGINE
        ======================================================================== -->
 
-  <script src="../assets/main.js"></script>
+  <script src="../assets/main.js" onerror="pgMainFailed(this)"></script>
 </body>
 </html>

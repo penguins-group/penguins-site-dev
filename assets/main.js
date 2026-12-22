@@ -619,8 +619,9 @@
 
       const data = Object.fromEntries(new FormData(inquiryForm));
       data.replyto = emailInput.value.trim();
-      /* 件名に種類と名前を入れる（件名が同じだと、Gmailで別の人のお問い合わせが1つにまとまるため） */
-      data.subject = '【ペンギンズHP】' + data['お問い合わせの種類'] + '：' + nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 40) + ' 様';
+      /* 件名に種類と日時を入れる（件名が同じだと、Gmailで別の人のお問い合わせが1つにまとまるため。名前は通知で人目に触れないよう、本文だけに載せる） */
+      const sentAt = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      data.subject = '【ペンギンズHP】' + data['お問い合わせの種類'] + '（' + sentAt + '）';
 
       /* はっきり断られたときだけ「送信できませんでした」。通信が切れた・遅すぎるときは、届いた可能性があると伝える */
       let refused = false;

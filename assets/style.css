@@ -903,3 +903,26 @@ html.pg-arriving #page-transition-overlay { display: block; }
     transform: none !important;
   }
 }
+
+/* --- サイト内検索：結果が長いときは枠の中だけを動かし、見出しと閉じるボタンは上に残す（HP-046） --- */
+.search-card {
+  --search-top: 80px;
+  --search-pad: 24px;
+  max-height: calc(100vh - var(--search-top) - 16px);
+  max-height: calc(100dvh - var(--search-top) - 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-card-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: calc(var(--search-pad) * -1) calc(var(--search-pad) * -1) 0;
+  padding: var(--search-pad) var(--search-pad) 24px;
+  background-color: #fff;
+}
+.search-card .search-card-head { margin-bottom: 0; }
+@media (min-width: 640px) {
+  .search-card { --search-top: 112px; --search-pad: 36px; }
+}

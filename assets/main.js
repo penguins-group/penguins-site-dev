@@ -161,6 +161,7 @@
     if (state) {
       setMenuOpen(false);
       searchModal.classList.remove('hidden', 'pointer-events-none');
+      searchModal.querySelector('.search-card').scrollTop = 0;
       setTimeout(function () { searchInput.focus(); }, 50);
     } else {
       searchModal.classList.add('hidden', 'pointer-events-none');
